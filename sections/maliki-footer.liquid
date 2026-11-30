@@ -1,3 +1,4 @@
+{% assign about_url = pages['من-نحن'].url | default: pages['about-us'].url | default: '/pages/about-us' %}
 <footer class="mk-footer" dir="{{ section.settings.direction }}" style="--mk-gold: {{ section.settings.accent_color }};">
   <div class="mk-footer__main">
     <div class="mk-footer__brand">
@@ -14,10 +15,10 @@
         {% for link in section.settings.menu.links %}
           <li><a href="{{ link.url }}">{{ link.title }}</a></li>
         {% else %}
-          <li><a href="{{ routes.root_url }}">Home</a></li>
-          <li><a href="/pages/about-us">About Us</a></li>
-          <li><a href="/pages/contact-us">Contact Us</a></li>
-          <li><a href="/policies/shipping-policy">Shipping &amp; Returns</a></li>
+          <li><a href="{{ routes.root_url }}">الرئيسية</a></li>
+          <li><a href="{{ about_url | escape }}">من نحن</a></li>
+          <li><a href="/pages/contact-us">تواصل معنا</a></li>
+          <li><a href="/policies/shipping-policy">الشحن والاسترجاع</a></li>
         {% endfor %}
       </ul>
     </div>
@@ -44,46 +45,46 @@
 
 {% schema %}
 {
-  "name": "Maliki footer",
+  "name": "تذييل الصفحة",
   "tag": "section",
   "enabled_on": { "groups": ["footer"] },
   "settings": [
-    { "type": "image_picker", "id": "logo", "label": "Logo" },
-    { "type": "textarea", "id": "brand_copy", "label": "Brand copy", "default": "Authentic Products\nLasting Gatherings" },
-    { "type": "text", "id": "menu_heading", "label": "Menu heading", "default": "Quick Links" },
-    { "type": "link_list", "id": "menu", "label": "Menu" },
-    { "type": "text", "id": "contact_heading", "label": "Contact heading", "default": "Get In Touch" },
-    { "type": "text", "id": "address", "label": "Address", "default": "Cairo, Egypt" },
-    { "type": "text", "id": "phone", "label": "Phone", "default": "+20 10 1234 5678" },
-    { "type": "text", "id": "email", "label": "Email", "default": "info@maliki-arabic.com" },
-    { "type": "text", "id": "social_heading", "label": "Social heading", "default": "Follow Us" },
-    { "type": "text", "id": "copyright", "label": "Copyright text", "default": "Maliki – For Arabic Heritage. All rights reserved." },
-    { "type": "text", "id": "bottom_note", "label": "Bottom note", "default": "Proudly Egyptian 🇪🇬  |  Heritage Lives On" },
-    { "type": "color", "id": "accent_color", "label": "Accent color", "default": "#b98a42" },
-    { "type": "select", "id": "direction", "label": "Layout direction", "default": "ltr", "options": [
-      { "value": "ltr", "label": "Left to right" },
-      { "value": "rtl", "label": "Right to left" }
+    { "type": "image_picker", "id": "logo", "label": "الشعار" },
+    { "type": "textarea", "id": "brand_copy", "label": "وصف العلامة التجارية", "default": "منتجات أصيلة\nوجمعات لا تُنسى" },
+    { "type": "text", "id": "menu_heading", "label": "عنوان القائمة", "default": "روابط سريعة" },
+    { "type": "link_list", "id": "menu", "label": "القائمة" },
+    { "type": "text", "id": "contact_heading", "label": "عنوان قسم التواصل", "default": "تواصل معنا" },
+    { "type": "text", "id": "address", "label": "العنوان", "default": "القاهرة، مصر" },
+    { "type": "text", "id": "phone", "label": "الهاتف", "default": "+20 10 1234 5678" },
+    { "type": "text", "id": "email", "label": "البريد الإلكتروني", "default": "info@maliki-arabic.com" },
+    { "type": "text", "id": "social_heading", "label": "عنوان وسائل التواصل", "default": "تابعنا" },
+    { "type": "text", "id": "copyright", "label": "نص حقوق النشر", "default": "الملكي للتراث البدوي. جميع الحقوق محفوظة." },
+    { "type": "text", "id": "bottom_note", "label": "ملاحظة أسفل الصفحة", "default": "صنع في مصر بكل فخر 🇪🇬 | تراثنا مستمر" },
+    { "type": "color", "id": "accent_color", "label": "لون التمييز", "default": "#b98a42" },
+    { "type": "select", "id": "direction", "label": "اتجاه العرض", "default": "rtl", "options": [
+      { "value": "ltr", "label": "من اليسار إلى اليمين" },
+      { "value": "rtl", "label": "من اليمين إلى اليسار" }
     ] }
   ],
   "blocks": [
     {
       "type": "social",
-      "name": "Social link",
+      "name": "رابط تواصل اجتماعي",
       "settings": [
-        { "type": "text", "id": "label", "label": "Accessible label", "default": "Instagram" },
-        { "type": "text", "id": "short_label", "label": "Short label", "default": "ig" },
-        { "type": "url", "id": "url", "label": "URL" }
+        { "type": "text", "id": "label", "label": "وصف لقارئ الشاشة", "default": "إنستغرام" },
+        { "type": "text", "id": "short_label", "label": "تسمية مختصرة", "default": "ig" },
+        { "type": "url", "id": "url", "label": "الرابط" }
       ]
     }
   ],
   "presets": [
     {
-      "name": "Maliki footer",
+      "name": "تذييل الصفحة",
       "blocks": [
-        { "type": "social", "settings": { "label": "Facebook", "short_label": "f" } },
-        { "type": "social", "settings": { "label": "Instagram", "short_label": "ig" } },
-        { "type": "social", "settings": { "label": "TikTok", "short_label": "♪" } },
-        { "type": "social", "settings": { "label": "YouTube", "short_label": "▶" } }
+        { "type": "social", "settings": { "label": "فيسبوك", "short_label": "f" } },
+        { "type": "social", "settings": { "label": "إنستغرام", "short_label": "ig" } },
+        { "type": "social", "settings": { "label": "تيك توك", "short_label": "♪" } },
+        { "type": "social", "settings": { "label": "يوتيوب", "short_label": "▶" } }
       ]
     }
   ]

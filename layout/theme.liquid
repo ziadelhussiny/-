@@ -1,10 +1,17 @@
 <!doctype html>
+{% liquid
+  assign locale_language = request.locale.iso_code | split: '-' | first
+  assign page_direction = request.locale.direction | default: 'ltr'
+  if locale_language == 'ar'
+    assign page_direction = 'rtl'
+  endif
+%}
 <html
   {% if request.design_mode %}
     class="shopify-design-mode"
   {% endif %}
   lang="{{ request.locale.iso_code }}"
-  dir="{{ request.locale.direction | default: 'ltr' }}"
+  dir="{{ page_direction }}"
 >
   <head>
     {%- if settings.favicon != blank -%}

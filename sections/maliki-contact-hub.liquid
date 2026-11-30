@@ -6,10 +6,10 @@
       {% form 'contact', class: 'mk-contact-form' %}
         {% if form.posted_successfully? %}<p class="mk-form-message">{{ section.settings.success_message }}</p>{% endif %}
         {{ form.errors | default_errors }}
-        <div class="mk-field"><label class="visually-hidden" for="ContactName-{{ section.id }}">Name</label><input id="ContactName-{{ section.id }}" name="contact[name]" value="{{ form.name }}" placeholder="{{ section.settings.name_placeholder }}" required></div>
-        <div class="mk-field"><label class="visually-hidden" for="ContactEmail-{{ section.id }}">Email</label><input id="ContactEmail-{{ section.id }}" type="email" name="contact[email]" value="{{ form.email }}" placeholder="{{ section.settings.email_placeholder }}" required autocomplete="email"></div>
-        <div class="mk-field mk-field--wide"><label class="visually-hidden" for="ContactSubject-{{ section.id }}">Subject</label><input id="ContactSubject-{{ section.id }}" name="contact[subject]" value="{{ form.subject }}" placeholder="{{ section.settings.subject_placeholder }}"></div>
-        <div class="mk-field mk-field--wide"><label class="visually-hidden" for="ContactMessage-{{ section.id }}">Message</label><textarea id="ContactMessage-{{ section.id }}" name="contact[body]" placeholder="{{ section.settings.message_placeholder }}" required>{{ form.body }}</textarea></div>
+        <div class="mk-field"><label class="visually-hidden" for="ContactName-{{ section.id }}">الاسم</label><input id="ContactName-{{ section.id }}" name="contact[name]" value="{{ form.name }}" placeholder="{{ section.settings.name_placeholder }}" required></div>
+        <div class="mk-field"><label class="visually-hidden" for="ContactEmail-{{ section.id }}">البريد الإلكتروني</label><input id="ContactEmail-{{ section.id }}" type="email" name="contact[email]" value="{{ form.email }}" placeholder="{{ section.settings.email_placeholder }}" required autocomplete="email"></div>
+        <div class="mk-field mk-field--wide"><label class="visually-hidden" for="ContactSubject-{{ section.id }}">الموضوع</label><input id="ContactSubject-{{ section.id }}" name="contact[subject]" value="{{ form.subject }}" placeholder="{{ section.settings.subject_placeholder }}"></div>
+        <div class="mk-field mk-field--wide"><label class="visually-hidden" for="ContactMessage-{{ section.id }}">الرسالة</label><textarea id="ContactMessage-{{ section.id }}" name="contact[body]" placeholder="{{ section.settings.message_placeholder }}" required>{{ form.body }}</textarea></div>
         <button class="mk-button" type="submit">{{ section.settings.submit_label }}</button>
       {% endform %}
     </div>
@@ -42,57 +42,57 @@
 
 {% schema %}
 {
-  "name": "Maliki contact hub",
+  "name": "مركز التواصل",
   "tag": "section",
   "max_blocks": 12,
   "settings": [
-    { "type": "select", "id": "direction", "label": "Text direction", "default": "ltr", "options": [
-      { "value": "ltr", "label": "Left to right" }, { "value": "rtl", "label": "Right to left" }
+    { "type": "select", "id": "direction", "label": "اتجاه النص", "default": "rtl", "options": [
+      { "value": "ltr", "label": "من اليسار إلى اليمين" }, { "value": "rtl", "label": "من اليمين إلى اليسار" }
     ] },
-    { "type": "text", "id": "form_heading", "label": "Form heading", "default": "Send Us a Message" },
-    { "type": "text", "id": "form_text", "label": "Form text", "default": "Fill in the form below and we’ll get back to you as soon as possible." },
-    { "type": "text", "id": "name_placeholder", "label": "Name placeholder", "default": "Full Name *" },
-    { "type": "text", "id": "email_placeholder", "label": "Email placeholder", "default": "Email Address *" },
-    { "type": "text", "id": "subject_placeholder", "label": "Subject placeholder", "default": "Subject *" },
-    { "type": "text", "id": "message_placeholder", "label": "Message placeholder", "default": "Your Message *" },
-    { "type": "text", "id": "submit_label", "label": "Submit label", "default": "Send Message" },
-    { "type": "text", "id": "success_message", "label": "Success message", "default": "Thank you. We’ll be in touch soon." },
-    { "type": "text", "id": "methods_heading", "label": "Methods heading", "default": "Get in Touch" },
-    { "type": "text", "id": "methods_text", "label": "Methods text", "default": "Choose your preferred way to reach us. We’re always here for you." },
-    { "type": "text", "id": "faq_heading", "label": "FAQ heading", "default": "Frequently Asked Questions" }
+    { "type": "text", "id": "form_heading", "label": "عنوان النموذج", "default": "ابعت لنا رسالة" },
+    { "type": "text", "id": "form_text", "label": "وصف النموذج", "default": "املأ النموذج وسنرد عليك في أقرب وقت." },
+    { "type": "text", "id": "name_placeholder", "label": "النص الإرشادي للاسم", "default": "الاسم الكامل *" },
+    { "type": "text", "id": "email_placeholder", "label": "النص الإرشادي للبريد الإلكتروني", "default": "البريد الإلكتروني *" },
+    { "type": "text", "id": "subject_placeholder", "label": "النص الإرشادي للموضوع", "default": "الموضوع *" },
+    { "type": "text", "id": "message_placeholder", "label": "النص الإرشادي للرسالة", "default": "رسالتك *" },
+    { "type": "text", "id": "submit_label", "label": "نص زر الإرسال", "default": "أرسل الرسالة" },
+    { "type": "text", "id": "success_message", "label": "رسالة نجاح الإرسال", "default": "شكرًا لك. سنتواصل معك قريبًا." },
+    { "type": "text", "id": "methods_heading", "label": "عنوان طرق التواصل", "default": "تواصل معنا" },
+    { "type": "text", "id": "methods_text", "label": "وصف طرق التواصل", "default": "اختر طريقة التواصل اللي تناسبك. إحنا هنا لمساعدتك." },
+    { "type": "text", "id": "faq_heading", "label": "عنوان الأسئلة الشائعة", "default": "الأسئلة الشائعة" }
   ],
   "blocks": [
     {
       "type": "method",
-      "name": "Contact method",
+      "name": "طريقة التواصل",
       "settings": [
-        { "type": "text", "id": "icon", "label": "Icon or symbol", "default": "☎" },
-        { "type": "text", "id": "title", "label": "Title", "default": "Phone" },
-        { "type": "text", "id": "line_1", "label": "First line", "default": "+20 10 1234 5678" },
-        { "type": "text", "id": "line_2", "label": "Second line", "default": "Sun – Thu, 9 AM – 8 PM" },
-        { "type": "url", "id": "link", "label": "Link" }
+        { "type": "text", "id": "icon", "label": "أيقونة أو رمز", "default": "☎" },
+        { "type": "text", "id": "title", "label": "العنوان", "default": "الهاتف" },
+        { "type": "text", "id": "line_1", "label": "السطر الأول", "default": "+20 10 1234 5678" },
+        { "type": "text", "id": "line_2", "label": "السطر الثاني", "default": "الأحد إلى الخميس، ٩ صباحًا إلى ٨ مساءً" },
+        { "type": "url", "id": "link", "label": "الرابط" }
       ]
     },
     {
       "type": "faq",
-      "name": "FAQ",
+      "name": "سؤال شائع",
       "settings": [
-        { "type": "text", "id": "question", "label": "Question", "default": "What are your working hours?" },
-        { "type": "richtext", "id": "answer", "label": "Answer", "default": "<p>We are available Sunday through Thursday from 9:00 AM to 8:00 PM.</p>" }
+        { "type": "text", "id": "question", "label": "السؤال", "default": "ما مواعيد العمل؟" },
+        { "type": "richtext", "id": "answer", "label": "الإجابة", "default": "<p>نحن متاحون من الأحد إلى الخميس، من ٩ صباحًا إلى ٨ مساءً.</p>" }
       ]
     }
   ],
   "presets": [
     {
-      "name": "Maliki contact hub",
+      "name": "مركز التواصل",
       "blocks": [
-        { "type": "method", "settings": { "icon": "☎", "title": "Phone", "line_1": "+20 10 1234 5678", "line_2": "Sun – Thu · 9 AM – 8 PM" } },
-        { "type": "method", "settings": { "icon": "✉", "title": "Email", "line_1": "info@maliki-arabic.com", "line_2": "We respond within 24 hours" } },
-        { "type": "method", "settings": { "icon": "⌖", "title": "Our Location", "line_1": "Cairo, Egypt", "line_2": "6th of October City" } },
-        { "type": "method", "settings": { "icon": "◉", "title": "WhatsApp", "line_1": "+20 10 1234 5678", "line_2": "Chat with us directly" } },
-        { "type": "faq", "settings": { "question": "What are your working hours?", "answer": "<p>Sunday through Thursday, from 9:00 AM to 8:00 PM.</p>" } },
-        { "type": "faq", "settings": { "question": "How long does delivery take?", "answer": "<p>Delivery time depends on your location and the selected product.</p>" } },
-        { "type": "faq", "settings": { "question": "Can I customize my majlis set?", "answer": "<p>Yes. Contact our team to discuss fabrics, sizes, and available options.</p>" } }
+        { "type": "method", "settings": { "icon": "☎", "title": "الهاتف", "line_1": "+20 10 1234 5678", "line_2": "الأحد إلى الخميس · ٩ صباحًا إلى ٨ مساءً" } },
+        { "type": "method", "settings": { "icon": "✉", "title": "البريد الإلكتروني", "line_1": "info@maliki-arabic.com", "line_2": "نرد خلال ٢٤ ساعة" } },
+        { "type": "method", "settings": { "icon": "⌖", "title": "موقعنا", "line_1": "القاهرة، مصر", "line_2": "مدينة السادس من أكتوبر" } },
+        { "type": "method", "settings": { "icon": "◉", "title": "واتساب", "line_1": "+20 10 1234 5678", "line_2": "راسلنا مباشرة" } },
+        { "type": "faq", "settings": { "question": "ما مواعيد العمل؟", "answer": "<p>من الأحد إلى الخميس، من ٩ صباحًا إلى ٨ مساءً.</p>" } },
+        { "type": "faq", "settings": { "question": "كم يستغرق التوصيل؟", "answer": "<p>تختلف مدة التوصيل حسب موقعك والمنتج الذي اخترته.</p>" } },
+        { "type": "faq", "settings": { "question": "هل يمكنني تخصيص المجلس؟", "answer": "<p>نعم، تواصل مع فريقنا لمعرفة الأقمشة والمقاسات والخيارات المتاحة.</p>" } }
       ]
     }
   ]

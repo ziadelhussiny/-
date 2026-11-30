@@ -96,8 +96,8 @@ test('the storefront header exposes the reference search and utility navigation 
   assert.match(header, /class="mk-header__search"/);
   assert.match(header, /name="q"/);
   assert.match(header, /class="mk-header__category-nav"/);
-  assert.match(header, /Wishlist/);
-  assert.match(header, /Track Order/);
+  assert.match(header, /المفضلة/);
+  assert.match(header, /تتبّع الطلب/);
 });
 
 test('the Maliki header exposes an optional functional Shopify language switcher', async () => {
@@ -118,24 +118,34 @@ test('desktop composition leaves enough viewport gutter for carousel controls', 
   assert.match(css, /\.mk-header__inner\s*\{[^}]*width:\s*min\(1000px,\s*calc\(100vw\s*-\s*80px\)\)/s);
 });
 
-test('Maliki storefront defaults contain no Arabic copy', async () => {
-  const sectionNames = await malikiSectionFiles();
-  const files = [
-    ...sectionNames.map((name) => path.join(root, 'sections', name)),
-    path.join(root, 'templates', 'index.json'),
-    path.join(root, 'templates', 'page.about-us.json'),
-    path.join(root, 'templates', 'page.contact.json'),
-    path.join(root, 'sections', 'header-group.json'),
-    path.join(root, 'sections', 'footer-group.json'),
-  ];
-
-  const offending = [];
-  for (const file of files) {
-    const source = await readFile(file, 'utf8');
-    if (arabicPattern.test(source)) offending.push(path.relative(root, file));
+test('Maliki starts with Arabic copy and RTL in each configured section', async () => {
+  for (const file of [
+    'templates/index.json',
+    'templates/page.about-us.json',
+    'templates/page.contact.json',
+    'sections/header-group.json',
+    'sections/footer-group.json',
+  ]) {
+    const { sections } = await readShopifyJson(file);
+    for (const section of Object.values(sections)) {
+      assert.equal(section.settings.direction, 'rtl', `${file} → ${section.type}`);
+      assert.match(JSON.stringify(section), arabicPattern, `${file} → ${section.type}`);
+    }
   }
+});
 
-  assert.deepEqual(offending, []);
+test('Arabic is the default locale for both the storefront and the theme editor', async () => {
+  const files = await readdir(path.join(root, 'locales'));
+  assert.deepEqual(files.filter((file) => file.endsWith('.default.json')), ['ar.default.json']);
+  assert.deepEqual(files.filter((file) => file.endsWith('.default.schema.json')), ['ar.default.schema.json']);
+  const arabic = await readShopifyJson('locales/ar.default.json');
+  assert.match(arabic.accessibility.cart, arabicPattern);
+  for (const file of ['layout/theme.liquid', 'layout/password.liquid']) {
+    const source = await readFile(path.join(root, file), 'utf8');
+    assert.match(source, /if locale_language == 'ar'/);
+    assert.match(source, /assign page_direction = 'rtl'/);
+    assert.match(source, /dir="{{ page_direction }}"/);
+  }
 });
 
 test('every Maliki section exposes both LTR and RTL direction options', async () => {

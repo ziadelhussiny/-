@@ -9,7 +9,7 @@
         <img src="{{ 'maliki-craftsmanship.png' | asset_url }}" width="1536" height="1024" loading="lazy" alt="{{ block.settings.heading | escape }}">
       {% endif %}
       <div class="mk-promo__inner">
-        {% if block.settings.show_play %}<a class="mk-play" href="{{ block.settings.link | default: '#' }}" aria-label="Play video">▶</a>{% endif %}
+        {% if block.settings.show_play %}<a class="mk-play" href="{{ block.settings.link | default: '#' }}" aria-label="شغّل الفيديو">▶</a>{% endif %}
         <h2 class="mk-promo__title">{{ block.settings.heading }}</h2>
         {% if block.settings.text != blank %}<p class="mk-promo__copy">{{ block.settings.text }}</p>{% endif %}
         {% if block.settings.button_label != blank %}<a class="mk-button mk-button--gold" href="{{ block.settings.link | default: routes.all_products_collection_url }}">{{ block.settings.button_label }}</a>{% endif %}
@@ -20,42 +20,42 @@
 
 {% schema %}
 {
-  "name": "Maliki promo grid",
+  "name": "شبكة العروض",
   "tag": "section",
   "max_blocks": 2,
   "settings": [
-    { "type": "select", "id": "image_ratio", "label": "Image ratio", "default": "default", "options": [
-      { "value": "default", "label": "Default" },
-      { "value": "portrait", "label": "Portrait (4:5)" },
-      { "value": "square", "label": "Square (1:1)" },
-      { "value": "landscape", "label": "Landscape (16:9)" },
-      { "value": "full-screen", "label": "Full screen height" }
+    { "type": "select", "id": "image_ratio", "label": "نسبة أبعاد الصورة", "default": "default", "options": [
+      { "value": "default", "label": "الافتراضي" },
+      { "value": "portrait", "label": "عمودي (٤:٥)" },
+      { "value": "square", "label": "مربع (١:١)" },
+      { "value": "landscape", "label": "أفقي (١٦:٩)" },
+      { "value": "full-screen", "label": "بارتفاع الشاشة بالكامل" }
     ] },
-    { "type": "select", "id": "direction", "label": "Text direction", "default": "ltr", "options": [
-      { "value": "ltr", "label": "Left to right" },
-      { "value": "rtl", "label": "Right to left" }
+    { "type": "select", "id": "direction", "label": "اتجاه النص", "default": "rtl", "options": [
+      { "value": "ltr", "label": "من اليسار إلى اليمين" },
+      { "value": "rtl", "label": "من اليمين إلى اليسار" }
     ] }
   ],
   "blocks": [
     {
       "type": "promo",
-      "name": "Promo",
+      "name": "عرض ترويجي",
       "settings": [
-        { "type": "image_picker", "id": "image", "label": "Background image" },
-        { "type": "text", "id": "heading", "label": "Heading", "default": "From heritage to today's journeys" },
-        { "type": "textarea", "id": "text", "label": "Text", "default": "Authenticity and practicality meet in every unique experience." },
-        { "type": "text", "id": "button_label", "label": "Button label", "default": "Learn more" },
-        { "type": "url", "id": "link", "label": "Link" },
-        { "type": "checkbox", "id": "show_play", "label": "Show play button", "default": false }
+        { "type": "image_picker", "id": "image", "label": "صورة الخلفية" },
+        { "type": "text", "id": "heading", "label": "العنوان", "default": "من تراثنا لرحلات اليوم" },
+        { "type": "textarea", "id": "text", "label": "النص", "default": "أصالة وعملية في كل استخدام." },
+        { "type": "text", "id": "button_label", "label": "نص الزر", "default": "اعرف المزيد" },
+        { "type": "url", "id": "link", "label": "الرابط" },
+        { "type": "checkbox", "id": "show_play", "label": "إظهار زر التشغيل", "default": false }
       ]
     }
   ],
   "presets": [
     {
-      "name": "Maliki promo grid",
+      "name": "شبكة العروض",
       "blocks": [
-        { "type": "promo", "settings": { "heading": "Heritage for Today’s Journeys", "text": "Authentic design and everyday practicality come together in every experience.", "button_label": "Discover Our Story" } },
-        { "type": "promo", "settings": { "heading": "Craftsmanship in Every Detail", "text": "Watch the story", "button_label": "", "show_play": true } }
+        { "type": "promo", "settings": { "heading": "تراث يرافق رحلات اليوم", "text": "تصميم أصيل واستخدام عملي في كل مرة.", "button_label": "تعرّف على حكايتنا" } },
+        { "type": "promo", "settings": { "heading": "إتقان في كل تفصيلة", "text": "شاهد الحكاية", "button_label": "", "show_play": true } }
       ]
     }
   ]

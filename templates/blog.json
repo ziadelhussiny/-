@@ -18,7 +18,7 @@
             "text": "<h1>{{ closest.blog.title }}</h1>",
             "width": "fit-content",
             "max_width": "narrow",
-            "alignment": "left",
+            "alignment": "right",
             "type_preset": "h2",
             "font": "var(--font-body--family)",
             "line_height": "normal",
@@ -39,7 +39,7 @@
           "type": "_blog-post-card",
           "static": true,
           "settings": {
-            "alignment": "left"
+            "alignment": "right"
           },
           "blocks": {
             "heading": {
@@ -54,7 +54,7 @@
                 "case": "none",
                 "wrap": "pretty",
                 "read_only": true,
-                "alignment": "left",
+                "alignment": "right",
                 "show_alignment": false,
                 "padding-block-start": 0,
                 "padding-block-end": 10,
@@ -70,7 +70,7 @@
               "settings": {
                 "show_date": true,
                 "show_author": false,
-                "alignment": "left",
+                "alignment": "right",
                 "show_alignment": false,
                 "padding-block-start": 0,
                 "padding-block-end": 0

@@ -51,10 +51,10 @@
               "type": "text",
               "name": "t:names.text",
               "settings": {
-                "text": "<h1>Collections</h1>",
+                "text": "<h1>المجموعات</h1>",
                 "width": "100%",
                 "max_width": "normal",
-                "alignment": "left",
+                "alignment": "right",
                 "type_preset": "h2",
                 "font": "var(--font-body--family)",
                 "line_height": "normal",
@@ -97,7 +97,7 @@
               "settings": {
                 "width": "fit-content",
                 "max_width": "normal",
-                "alignment": "left",
+                "alignment": "right",
                 "type_preset": "rte",
                 "font": "var(--font-body--family)",
                 "font_size": "1rem",

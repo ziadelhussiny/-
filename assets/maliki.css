@@ -15,6 +15,15 @@
 
 html.mk-menu-is-open { overflow: hidden; }
 
+:root:lang(ar) {
+  --mk-serif: Tahoma, Arial, sans-serif;
+  --mk-sans: Tahoma, Arial, sans-serif;
+  --font-body--family: var(--mk-sans);
+  --font-subheading--family: var(--mk-sans);
+  --font-heading--family: var(--mk-serif);
+  --font-accent--family: var(--mk-sans);
+}
+
 #header-group {
   position: sticky;
   top: 0;

@@ -19,42 +19,42 @@
       {% if section.settings.button_label != blank %}<a class="mk-button {% if section.settings.button_style == 'gold' %}mk-button--gold{% endif %}" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">{{ section.settings.button_label }}</a>{% endif %}
       {% if section.settings.secondary_button_label != blank %}<a class="mk-button mk-button--outline" href="{{ section.settings.secondary_button_link | default: routes.collections_url }}">{{ section.settings.secondary_button_label }}</a>{% endif %}
     </div>{% endif %}
-    {% if section.settings.show_stats and section.blocks.size > 0 %}<div class="mk-hero__stats" aria-label="Store highlights">{% for block in section.blocks %}<div class="mk-hero__stat" {{ block.shopify_attributes }}><strong>{{ block.settings.value }}</strong><span>{{ block.settings.label }}</span></div>{% endfor %}</div>{% endif %}
+    {% if section.settings.show_stats and section.blocks.size > 0 %}<div class="mk-hero__stats" aria-label="المتجر في أرقام">{% for block in section.blocks %}<div class="mk-hero__stat" {{ block.shopify_attributes }}><strong>{{ block.settings.value }}</strong><span>{{ block.settings.label }}</span></div>{% endfor %}</div>{% endif %}
   </div></div>
   {% if section.settings.show_dots %}<div class="mk-hero__dots" aria-hidden="true"><i class="mk-hero__dot"></i><i class="mk-hero__dot"></i><i class="mk-hero__dot"></i></div>{% endif %}
 </section>
 
 {% schema %}
 {
-  "name": "Maliki hero",
+  "name": "بانر رئيسي",
   "tag": "section",
   "max_blocks": 4,
   "settings": [
-    { "type": "select", "id": "image_ratio", "label": "Image ratio", "default": "default", "options": [
-      { "value": "default", "label": "Default" },
-      { "value": "portrait", "label": "Portrait (4:5)" },
-      { "value": "square", "label": "Square (1:1)" },
-      { "value": "landscape", "label": "Landscape (16:9)" },
-      { "value": "full-screen", "label": "Full screen height" }
+    { "type": "select", "id": "image_ratio", "label": "نسبة أبعاد الصورة", "default": "default", "options": [
+      { "value": "default", "label": "الافتراضي" },
+      { "value": "portrait", "label": "عمودي (٤:٥)" },
+      { "value": "square", "label": "مربع (١:١)" },
+      { "value": "landscape", "label": "أفقي (١٦:٩)" },
+      { "value": "full-screen", "label": "بارتفاع الشاشة بالكامل" }
     ] },
-    { "type": "image_picker", "id": "image", "label": "Desktop image" },
-    { "type": "image_picker", "id": "mobile_image", "label": "Mobile image" },
-    { "type": "select", "id": "image_position", "label": "Image focus", "default": "center", "options": [{ "value": "left center", "label": "Left" }, { "value": "center", "label": "Center" }, { "value": "right center", "label": "Right" }] },
-    { "type": "select", "id": "direction", "label": "Text direction", "default": "ltr", "options": [{ "value": "ltr", "label": "Left to right" }, { "value": "rtl", "label": "Right to left" }] },
-    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Authentic Arabian gatherings" },
-    { "type": "textarea", "id": "heading", "label": "Heading", "default": "Heritage You Can Carry.\nComfort Everywhere." },
-    { "type": "richtext", "id": "copy", "label": "Text", "default": "<p>Premium portable majlis seating, heritage tents and desert essentials — crafted for journeys, gatherings and the moments in between.</p>" },
-    { "type": "text", "id": "button_label", "label": "Primary button label", "default": "Shop Best Sellers" },
-    { "type": "url", "id": "button_link", "label": "Primary button link" },
-    { "type": "text", "id": "secondary_button_label", "label": "Secondary button label", "default": "Explore Heritage Tents" },
-    { "type": "url", "id": "secondary_button_link", "label": "Secondary button link" },
-    { "type": "select", "id": "button_style", "label": "Primary button style", "default": "gold", "options": [{ "value": "red", "label": "Heritage red" }, { "value": "gold", "label": "Gold" }] },
-    { "type": "range", "id": "height", "label": "Desktop height", "min": 320, "max": 760, "step": 10, "unit": "px", "default": 610 },
-    { "type": "range", "id": "overlay_strength", "label": "Overlay strength", "min": 20, "max": 90, "step": 5, "unit": "%", "default": 70 },
-    { "type": "checkbox", "id": "show_stats", "label": "Show trust statistics", "default": true },
-    { "type": "checkbox", "id": "show_dots", "label": "Show slider dots", "default": false }
+    { "type": "image_picker", "id": "image", "label": "صورة الكمبيوتر" },
+    { "type": "image_picker", "id": "mobile_image", "label": "صورة الجوال" },
+    { "type": "select", "id": "image_position", "label": "موضع التركيز في الصورة", "default": "center", "options": [{ "value": "left center", "label": "اليسار" }, { "value": "center", "label": "الوسط" }, { "value": "right center", "label": "اليمين" }] },
+    { "type": "select", "id": "direction", "label": "اتجاه النص", "default": "rtl", "options": [{ "value": "ltr", "label": "من اليسار إلى اليمين" }, { "value": "rtl", "label": "من اليمين إلى اليسار" }] },
+    { "type": "text", "id": "eyebrow", "label": "عنوان تمهيدي", "default": "جلسات عربية أصيلة" },
+    { "type": "textarea", "id": "heading", "label": "العنوان", "default": "تراث تأخذه معك\nوراحة في كل مكان" },
+    { "type": "richtext", "id": "copy", "label": "النص", "default": "<p>مجالس عربية سهلة النقل، وخيام تراثية، ومستلزمات للبر، صُمّمت للرحلات والجمعة الحلوة.</p>" },
+    { "type": "text", "id": "button_label", "label": "نص الزر الرئيسي", "default": "تسوّق الأكثر مبيعًا" },
+    { "type": "url", "id": "button_link", "label": "رابط الزر الرئيسي" },
+    { "type": "text", "id": "secondary_button_label", "label": "نص الزر الثانوي", "default": "اكتشف الخيام التراثية" },
+    { "type": "url", "id": "secondary_button_link", "label": "رابط الزر الثانوي" },
+    { "type": "select", "id": "button_style", "label": "نمط الزر الرئيسي", "default": "gold", "options": [{ "value": "red", "label": "أحمر تراثي" }, { "value": "gold", "label": "ذهبي" }] },
+    { "type": "range", "id": "height", "label": "الارتفاع على الكمبيوتر", "min": 320, "max": 760, "step": 10, "unit": "px", "default": 610 },
+    { "type": "range", "id": "overlay_strength", "label": "شدة تعتيم الصورة", "min": 20, "max": 90, "step": 5, "unit": "%", "default": 70 },
+    { "type": "checkbox", "id": "show_stats", "label": "إظهار إحصاءات الثقة", "default": true },
+    { "type": "checkbox", "id": "show_dots", "label": "إظهار مؤشرات الشرائح", "default": false }
   ],
-  "blocks": [{ "type": "stat", "name": "Trust statistic", "settings": [{ "type": "text", "id": "value", "label": "Value", "default": "4.9★" }, { "type": "text", "id": "label", "label": "Label", "default": "Verified reviews" }] }],
-  "presets": [{ "name": "Maliki hero", "blocks": [{ "type": "stat", "settings": { "value": "4.9★", "label": "Verified reviews" } }, { "type": "stat", "settings": { "value": "5,000+", "label": "Journeys equipped" } }, { "type": "stat", "settings": { "value": "14D", "label": "Easy returns" } }] }]
+  "blocks": [{ "type": "stat", "name": "إحصائية ثقة", "settings": [{ "type": "text", "id": "value", "label": "القيمة", "default": "4.9★" }, { "type": "text", "id": "label", "label": "التسمية", "default": "تقييمات موثّقة" }] }],
+  "presets": [{ "name": "بانر رئيسي", "blocks": [{ "type": "stat", "settings": { "value": "4.9★", "label": "تقييمات موثّقة" } }, { "type": "stat", "settings": { "value": "5,000+", "label": "رحلة جهّزناها" } }, { "type": "stat", "settings": { "value": "١٤ يومًا", "label": "إرجاع سهل" } }] }]
 }
 {% endschema %}

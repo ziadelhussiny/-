@@ -1,9 +1,16 @@
 {% layout none %}
 
 <!doctype html>
+{% liquid
+  assign locale_language = request.locale.iso_code | split: '-' | first
+  assign page_direction = request.locale.direction | default: 'ltr'
+  if locale_language == 'ar'
+    assign page_direction = 'rtl'
+  endif
+%}
 <html
   lang="{{ request.locale.iso_code }}"
-  dir="{{ request.locale.direction | default: 'ltr' }}"
+  dir="{{ page_direction }}"
 >
   <head>
     {%- render 'stylesheets' -%}

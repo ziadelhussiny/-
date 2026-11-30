@@ -9,25 +9,25 @@
  */
 {
   "type": "header",
-  "name": "Header group",
+  "name": "مجموعة رأس الصفحة",
   "sections": {
     "maliki_header": {
       "type": "maliki-header",
       "settings": {
         "show_announcement": true,
-        "delivery_text": "Delivering across Egypt",
-        "announcement_text": "Free shipping on orders over EGP 2,000 · Use code HERITAGE10 for 10% off",
+        "delivery_text": "نوصل لكل أنحاء مصر",
+        "announcement_text": "شحن مجاني للطلبات فوق ٢٬٠٠٠ جنيه · استخدم كود HERITAGE10 لخصم ١٠٪",
         "announcement_link": "",
-        "track_label": "Track Order",
+        "track_label": "تتبّع الطلب",
         "track_link": "",
-        "locale_label": "EN / AR",
-        "currency_label": "EGP",
+        "locale_label": "العربية",
+        "currency_label": "جنيه مصري",
         "announcement_color": "#3d0907",
         "accent_color": "#7b1711",
-        "direction": "ltr",
+        "direction": "rtl",
         "brand_name": "Malik Arabic",
-        "tagline": "Heritage · Everywhere",
-        "search_placeholder": "Search majlis sets, tents, rugs...",
+        "tagline": "تراث يرافقك في كل مكان",
+        "search_placeholder": "ابحث عن المجالس والخيام والسجاد…",
         "wishlist_link": "",
         "menu": ""
       }

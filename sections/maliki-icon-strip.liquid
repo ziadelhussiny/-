@@ -14,34 +14,34 @@
 
 {% schema %}
 {
-  "name": "Maliki icon strip",
+  "name": "شريط المزايا",
   "tag": "section",
   "max_blocks": 5,
   "settings": [
-    { "type": "select", "id": "direction", "label": "Text direction", "default": "ltr", "options": [
-      { "value": "ltr", "label": "Left to right" },
-      { "value": "rtl", "label": "Right to left" }
+    { "type": "select", "id": "direction", "label": "اتجاه النص", "default": "rtl", "options": [
+      { "value": "ltr", "label": "من اليسار إلى اليمين" },
+      { "value": "rtl", "label": "من اليمين إلى اليسار" }
     ] }
   ],
   "blocks": [
     {
       "type": "feature",
-      "name": "Feature",
+      "name": "ميزة",
       "settings": [
-        { "type": "text", "id": "icon", "label": "Icon or symbol", "default": "✦" },
-        { "type": "text", "id": "title", "label": "Title", "default": "Durable Materials" },
-        { "type": "text", "id": "text", "label": "Text", "default": "Built for real adventures" }
+        { "type": "text", "id": "icon", "label": "أيقونة أو رمز", "default": "✦" },
+        { "type": "text", "id": "title", "label": "العنوان", "default": "خامات متينة" },
+        { "type": "text", "id": "text", "label": "النص", "default": "صُممت للرحلات" }
       ]
     }
   ],
   "presets": [
     {
-      "name": "Maliki icon strip",
+      "name": "شريط المزايا",
       "blocks": [
-        { "type": "feature", "settings": { "icon": "▣", "title": "Easy Transport", "text": "Lightweight & Foldable" } },
-        { "type": "feature", "settings": { "icon": "◆", "title": "Durable Materials", "text": "Built for Real Adventures" } },
-        { "type": "feature", "settings": { "icon": "▲", "title": "Traditional Style", "text": "Authentic Arabic Design" } },
-        { "type": "feature", "settings": { "icon": "◇", "title": "Fast Delivery", "text": "Across Egypt" } }
+        { "type": "feature", "settings": { "icon": "▣", "title": "سهلة النقل", "text": "خفيفة وقابلة للطي" } },
+        { "type": "feature", "settings": { "icon": "◆", "title": "خامات متينة", "text": "صُممت للرحلات" } },
+        { "type": "feature", "settings": { "icon": "▲", "title": "طابع تراثي", "text": "تصميم عربي أصيل" } },
+        { "type": "feature", "settings": { "icon": "◇", "title": "توصيل سريع", "text": "في جميع أنحاء مصر" } }
       ]
     }
   ]

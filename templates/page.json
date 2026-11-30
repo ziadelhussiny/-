@@ -18,7 +18,7 @@
             "text": "<h1>{{ closest.page.title }}</h1>",
             "width": "100%",
             "max_width": "normal",
-            "alignment": "left",
+            "alignment": "right",
             "type_preset": "h2",
             "font": "var(--font-body--family)",
             "line_height": "normal",

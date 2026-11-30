@@ -38,47 +38,47 @@
 
 {% schema %}
 {
-  "name": "Maliki about story",
+  "name": "حكايتنا والحِرفة",
   "tag": "section",
   "max_blocks": 3,
   "settings": [
-    { "type": "select", "id": "image_ratio", "label": "Image ratio", "default": "default", "options": [
-      { "value": "default", "label": "Default" },
-      { "value": "portrait", "label": "Portrait (4:5)" },
-      { "value": "square", "label": "Square (1:1)" },
-      { "value": "landscape", "label": "Landscape (16:9)" },
-      { "value": "full-screen", "label": "Full screen height" }
+    { "type": "select", "id": "image_ratio", "label": "نسبة أبعاد الصورة", "default": "default", "options": [
+      { "value": "default", "label": "الافتراضي" },
+      { "value": "portrait", "label": "عمودي (٤:٥)" },
+      { "value": "square", "label": "مربع (١:١)" },
+      { "value": "landscape", "label": "أفقي (١٦:٩)" },
+      { "value": "full-screen", "label": "بارتفاع الشاشة بالكامل" }
     ] },
-    { "type": "select", "id": "direction", "label": "Text direction", "default": "ltr", "options": [
-      { "value": "ltr", "label": "Left to right" }, { "value": "rtl", "label": "Right to left" }
+    { "type": "select", "id": "direction", "label": "اتجاه النص", "default": "rtl", "options": [
+      { "value": "ltr", "label": "من اليسار إلى اليمين" }, { "value": "rtl", "label": "من اليمين إلى اليسار" }
     ] },
-    { "type": "text", "id": "story_eyebrow", "label": "Story eyebrow", "default": "Our story" },
-    { "type": "textarea", "id": "story_heading", "label": "Story heading", "default": "Rooted in Heritage\nMade for Today" },
-    { "type": "richtext", "id": "story_text", "label": "Story text", "default": "<p>Malik Arabic was born from a simple belief — that the Arab majlis is more than seating, it’s a symbol of hospitality, connection, and identity.</p><p>We preserve this rich tradition while adapting it to modern life with premium, portable majlis seating.</p>" },
-    { "type": "text", "id": "signature", "label": "Signature", "default": "Tradition Lives On" },
-    { "type": "image_picker", "id": "main_image", "label": "Main image" },
-    { "type": "text", "id": "craft_eyebrow", "label": "Craft eyebrow", "default": "Craftsmanship & materials" },
-    { "type": "text", "id": "craft_heading", "label": "Craft heading", "default": "Quality in Every Detail" },
-    { "type": "richtext", "id": "craft_text", "label": "Craft text", "default": "<p>We carefully select premium fabrics, durable materials, and traditional patterns inspired by authentic Arabic heritage.</p>" }
+    { "type": "text", "id": "story_eyebrow", "label": "تمهيد الحكاية", "default": "حكايتنا" },
+    { "type": "textarea", "id": "story_heading", "label": "عنوان الحكاية", "default": "جذور في التراث\nوتصميم يناسب اليوم" },
+    { "type": "richtext", "id": "story_text", "label": "نص الحكاية", "default": "<p>بدأ الملكي للتراث البدوي من فكرة بسيطة: المجلس العربي أكثر من مجرد مقعد، فهو رمز للكرم والألفة والهوية.</p><p>نحافظ على هذا التراث ونقدّمه بما يناسب حياتنا اليوم، من خلال مجالس عالية الجودة سهلة النقل.</p>" },
+    { "type": "text", "id": "signature", "label": "التوقيع", "default": "تراثنا مستمر" },
+    { "type": "image_picker", "id": "main_image", "label": "الصورة الرئيسية" },
+    { "type": "text", "id": "craft_eyebrow", "label": "تمهيد قسم الحِرفة", "default": "الحِرفة والخامات" },
+    { "type": "text", "id": "craft_heading", "label": "عنوان قسم الحِرفة", "default": "جودة في كل تفصيلة" },
+    { "type": "richtext", "id": "craft_text", "label": "وصف الحِرفة", "default": "<p>نختار بعناية الأقمشة عالية الجودة والخامات المتينة والنقوش المستوحاة من تراثنا العربي.</p>" }
   ],
   "blocks": [
     {
       "type": "detail",
-      "name": "Craft detail",
+      "name": "تفصيلة عن الحِرفة",
       "settings": [
-        { "type": "image_picker", "id": "image", "label": "Image" },
-        { "type": "text", "id": "title", "label": "Title", "default": "Premium Arabic Fabrics" },
-        { "type": "text", "id": "text", "label": "Text", "default": "Authentic patterns, modern durability" }
+        { "type": "image_picker", "id": "image", "label": "الصورة" },
+        { "type": "text", "id": "title", "label": "العنوان", "default": "أقمشة عربية عالية الجودة" },
+        { "type": "text", "id": "text", "label": "النص", "default": "نقوش أصيلة وخامات متينة" }
       ]
     }
   ],
   "presets": [
     {
-      "name": "Maliki about story",
+      "name": "حكايتنا والحِرفة",
       "blocks": [
-        { "type": "detail", "settings": { "title": "Premium Arabic Fabrics", "text": "Authentic patterns, modern durability" } },
-        { "type": "detail", "settings": { "title": "Comfortable Support", "text": "High-quality foam for lasting comfort" } },
-        { "type": "detail", "settings": { "title": "Skilled Craftsmanship", "text": "Attention to detail in every stitch" } }
+        { "type": "detail", "settings": { "title": "أقمشة عربية عالية الجودة", "text": "نقوش أصيلة وخامات متينة" } },
+        { "type": "detail", "settings": { "title": "دعم مريح", "text": "إسفنج عالي الجودة لراحة تدوم" } },
+        { "type": "detail", "settings": { "title": "حِرفية متقنة", "text": "عناية بالتفاصيل في كل غرزة" } }
       ]
     }
   ]

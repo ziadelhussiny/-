@@ -9,7 +9,7 @@
       {% if section.settings.view_all_label != blank %}<a href="{{ collection_url }}">{{ section.settings.view_all_label }}</a>{% endif %}
     </div>
     <maliki-carousel class="mk-carousel mk-products__carousel">
-      <button class="mk-scroll-button mk-scroll-button--prev mk-scroll-button--mobile" type="button" data-mk-scroll="-1" aria-label="Previous products">‹</button>
+      <button class="mk-scroll-button mk-scroll-button--prev mk-scroll-button--mobile" type="button" data-mk-scroll="-1" aria-label="المنتجات السابقة">‹</button>
       <div class="mk-product-grid" data-mk-track>
       {% for block in section.blocks %}
         {% liquid
@@ -38,7 +38,7 @@
               {% endcase %}
               <img src="{{ fallback | asset_url }}" width="1536" height="1024" loading="lazy" alt="{{ card_title | escape }}">
             {% endif %}
-            <span class="mk-product-card__quick">Quick Add</span>
+            <span class="mk-product-card__quick">إضافة سريعة</span>
           </div>
           {% if block.settings.badge != blank %}<span class="mk-product-card__badge">{{ block.settings.badge }}</span>{% endif %}
           {% if section.settings.show_heart %}<span class="mk-product-card__heart" aria-hidden="true">♡</span>{% endif %}
@@ -48,61 +48,61 @@
         </a>
       {% endfor %}
       </div>
-      <button class="mk-scroll-button mk-scroll-button--next mk-scroll-button--mobile" type="button" data-mk-scroll="1" aria-label="Next products">›</button>
+      <button class="mk-scroll-button mk-scroll-button--next mk-scroll-button--mobile" type="button" data-mk-scroll="1" aria-label="المنتجات التالية">›</button>
     </maliki-carousel>
   </div>
 </section>
 
 {% schema %}
 {
-  "name": "Maliki products",
+  "name": "منتجات مختارة",
   "tag": "section",
   "max_blocks": 8,
   "settings": [
-    { "type": "select", "id": "image_ratio", "label": "Image ratio", "default": "default", "options": [
-      { "value": "default", "label": "Default" },
-      { "value": "portrait", "label": "Portrait (4:5)" },
-      { "value": "square", "label": "Square (1:1)" },
-      { "value": "landscape", "label": "Landscape (16:9)" },
-      { "value": "full-screen", "label": "Full screen height" }
+    { "type": "select", "id": "image_ratio", "label": "نسبة أبعاد الصورة", "default": "default", "options": [
+      { "value": "default", "label": "الافتراضي" },
+      { "value": "portrait", "label": "عمودي (٤:٥)" },
+      { "value": "square", "label": "مربع (١:١)" },
+      { "value": "landscape", "label": "أفقي (١٦:٩)" },
+      { "value": "full-screen", "label": "بارتفاع الشاشة بالكامل" }
     ] },
-    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Loved by travellers" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Best sellers" },
-    { "type": "text", "id": "view_all_label", "label": "View all label", "default": "View all" },
-    { "type": "collection", "id": "collection", "label": "Shopify collection" },
-    { "type": "url", "id": "view_all_link", "label": "View all link" },
-    { "type": "checkbox", "id": "show_heart", "label": "Show wishlist icon", "default": true },
-    { "type": "select", "id": "direction", "label": "Text direction", "default": "ltr", "options": [
-      { "value": "ltr", "label": "Left to right" },
-      { "value": "rtl", "label": "Right to left" }
+    { "type": "text", "id": "eyebrow", "label": "عنوان تمهيدي", "default": "من اختيارات محبي الرحلات" },
+    { "type": "text", "id": "heading", "label": "العنوان", "default": "الأكثر مبيعًا" },
+    { "type": "text", "id": "view_all_label", "label": "نص عرض الكل", "default": "اعرض الكل" },
+    { "type": "collection", "id": "collection", "label": "مجموعة منتجات" },
+    { "type": "url", "id": "view_all_link", "label": "رابط عرض الكل" },
+    { "type": "checkbox", "id": "show_heart", "label": "إظهار أيقونة المفضلة", "default": true },
+    { "type": "select", "id": "direction", "label": "اتجاه النص", "default": "rtl", "options": [
+      { "value": "ltr", "label": "من اليسار إلى اليمين" },
+      { "value": "rtl", "label": "من اليمين إلى اليسار" }
     ] }
   ],
   "blocks": [
     {
       "type": "product",
-      "name": "Product card",
+      "name": "بطاقة منتج",
       "settings": [
-        { "type": "product", "id": "product", "label": "Shopify product" },
-        { "type": "image_picker", "id": "image", "label": "Fallback image" },
-        { "type": "text", "id": "title", "label": "Fallback title", "default": "Complete majlis seating" },
-        { "type": "text", "id": "price", "label": "Fallback price", "default": "EGP 2,450" },
-        { "type": "text", "id": "compare_price", "label": "Compare-at price" },
-        { "type": "text", "id": "saving", "label": "Saving label" },
-        { "type": "text", "id": "badge", "label": "Badge" },
-        { "type": "text", "id": "rating", "label": "Rating", "default": "4.9" },
-        { "type": "text", "id": "review_count", "label": "Review count", "default": "87" },
-        { "type": "url", "id": "link", "label": "Fallback link" }
+        { "type": "product", "id": "product", "label": "منتج" },
+        { "type": "image_picker", "id": "image", "label": "الصورة البديلة" },
+        { "type": "text", "id": "title", "label": "العنوان البديل", "default": "مجلس عربي متكامل" },
+        { "type": "text", "id": "price", "label": "السعر البديل", "default": "٢٬٤٥٠ جنيه" },
+        { "type": "text", "id": "compare_price", "label": "السعر قبل الخصم" },
+        { "type": "text", "id": "saving", "label": "نص التوفير" },
+        { "type": "text", "id": "badge", "label": "شارة" },
+        { "type": "text", "id": "rating", "label": "التقييم", "default": "4.9" },
+        { "type": "text", "id": "review_count", "label": "عدد التقييمات", "default": "87" },
+        { "type": "url", "id": "link", "label": "الرابط البديل" }
       ]
     }
   ],
   "presets": [
     {
-      "name": "Maliki products",
+      "name": "منتجات مختارة",
       "blocks": [
-        { "type": "product", "settings": { "title": "Complete Outdoor Majlis Set", "price": "EGP 2,450" } },
-        { "type": "product", "settings": { "title": "Large Storage Bag", "price": "EGP 950" } },
-        { "type": "product", "settings": { "title": "Premium Round Outdoor Mat", "price": "EGP 1,750" } },
-        { "type": "product", "settings": { "title": "Portable Majlis Set", "price": "EGP 1,950" } }
+        { "type": "product", "settings": { "title": "طقم مجلس خارجي متكامل", "price": "٢٬٤٥٠ جنيه" } },
+        { "type": "product", "settings": { "title": "حقيبة تخزين كبيرة", "price": "٩٥٠ جنيه" } },
+        { "type": "product", "settings": { "title": "حصيرة دائرية للرحلات", "price": "١٬٧٥٠ جنيه" } },
+        { "type": "product", "settings": { "title": "طقم مجلس سهل النقل", "price": "١٬٩٥٠ جنيه" } }
       ]
     }
   ]
