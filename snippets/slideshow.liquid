@@ -41,6 +41,12 @@
   assign slide_min_height_desktop = '--slide-min-height-desktop: auto;'
 
   case slide_size
+    when 'portrait'
+      assign slide_min_height = '--slide-min-height: 125vw;'
+      assign slide_min_height_desktop = '--slide-min-height-desktop: 125vw;'
+    when 'full-screen'
+      assign slide_min_height = '--slide-min-height: 100svh;'
+      assign slide_min_height_desktop = '--slide-min-height-desktop: 100svh;'
     when 'small'
       assign slide_min_height = slide_min_height | replace: 'auto', '17.5rem'
       assign slide_min_height_desktop = slide_min_height_desktop | replace: 'auto', '26.25rem'

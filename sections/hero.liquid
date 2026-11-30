@@ -471,6 +471,8 @@
       --hero-min-height: {{ section.settings.section_height_custom }}svh;
     {% elsif section.settings.section_height == "full-screen" %}
        --hero-min-height: 100svh;
+    {% elsif section.settings.section_height == 'portrait' %}
+      --hero-min-height: 125vw;
     {% else %}
       --hero-min-height: var(--section-height-{{ section.settings.section_height }});
     {% endif %}
@@ -1138,6 +1140,10 @@
         {
           "value": "full-screen",
           "label": "t:options.full_screen"
+        },
+        {
+          "value": "portrait",
+          "label": "t:options.portrait"
         },
         {
           "value": "custom",

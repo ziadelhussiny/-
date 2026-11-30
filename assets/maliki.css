@@ -577,7 +577,8 @@ body.template-index { background: #f7f2e8; }
   .mk-header__brand-copy { display: none; }
   .mk-header__actions { gap: 8px; }
   .mk-header__actions .mk-search-link { display: grid; }
-  .template-index .mk-hero { min-height: 590px !important; align-items: end; }
+  .template-index .mk-hero { align-items: end; }
+  .template-index .mk-hero:where(:not([data-mk-image-ratio]), [data-mk-image-ratio='default']) { min-height: 590px; }
   .template-index .mk-hero__media { object-position: 63% center; }
   .template-index .mk-hero::after,
   .template-index .mk-hero[dir='rtl']::after { background: linear-gradient(0deg,rgba(18,9,5,.92) 0%,rgba(18,9,5,.62) 52%,rgba(18,9,5,.08) 100%); }
@@ -636,4 +637,83 @@ body.template-index { background: #f7f2e8; }
 
 @media (prefers-reduced-motion: reduce) {
   .template-index .mk-product-card__quick { transition: none; }
+}
+
+/* Image ratio presets selected in the Shopify theme editor. */
+[data-mk-image-ratio='portrait'] { --mk-image-ratio: 4 / 5; }
+[data-mk-image-ratio='square'] { --mk-image-ratio: 1; }
+[data-mk-image-ratio='landscape'] { --mk-image-ratio: 16 / 9; }
+
+.mk-section:is([data-mk-image-ratio='portrait'], [data-mk-image-ratio='square'], [data-mk-image-ratio='landscape']) :is(
+  .mk-category__media, .mk-product-card__media, .mk-social-grid a,
+  .mk-brand-story__media img, .mk-about-story__photo, .mk-craft-card img,
+  .mk-moment img, .mk-map, .mk-newsletter, .mk-promo
+),
+.mk-section.mk-hero:is([data-mk-image-ratio='portrait'], [data-mk-image-ratio='square'], [data-mk-image-ratio='landscape']) {
+  aspect-ratio: var(--mk-image-ratio);
+}
+
+.mk-section.mk-hero:is([data-mk-image-ratio='portrait'], [data-mk-image-ratio='square'], [data-mk-image-ratio='landscape']) {
+  min-height: 0;
+}
+
+.mk-section[data-mk-image-ratio='full-screen'] :is(
+  .mk-category__media, .mk-product-card__media, .mk-social-grid a,
+  .mk-brand-story__media img, .mk-about-story__photo, .mk-craft-card img,
+  .mk-moment img, .mk-map
+),
+.card-gallery[data-image-ratio='full-screen'] :is(.product-media-container, .product-card-gallery__title-placeholder),
+.resource-image.resource-image[data-image-ratio='full-screen'],
+.collection-image[data-image-ratio='full-screen'] .collection-image__featured-image,
+.image-block.image-block--full-screen > :is(.image-block__image, .placeholder-image),
+.blog-post-featured-image[data-image-ratio='full-screen'] .blog-post-featured-image__image,
+media-gallery[data-image-ratio='full-screen'] .product-media-container:not(.dialog-zoomed-gallery *) {
+  width: 100%;
+  height: 100svh;
+  max-height: none;
+  aspect-ratio: auto;
+  object-fit: cover;
+}
+
+.mk-section.mk-hero[data-mk-image-ratio='full-screen'],
+.mk-section[data-mk-image-ratio='full-screen'] :is(.mk-newsletter, .mk-promo),
+.collection-card.collection-card--image-bg:has(.resource-image[data-image-ratio='full-screen']) {
+  min-height: 100svh;
+}
+
+.mk-section[data-mk-image-ratio]:not([data-mk-image-ratio='default']) .mk-map:has(img) {
+  align-self: start;
+}
+
+.mk-section[data-mk-image-ratio]:not([data-mk-image-ratio='default']) .mk-map > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mk-newsletter:has(> img)::after,
+.mk-newsletter:has(> img) > img {
+  display: block;
+}
+
+.card-gallery[data-image-ratio='full-screen'] .product-media,
+.card-gallery[data-image-ratio='full-screen'] .product-media__image,
+media-gallery[data-image-ratio='full-screen'] .product-media-container:not(.dialog-zoomed-gallery *) :is(
+  .product-media-constraint-wrapper, .product-media, .product-media__image
+) {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: cover;
+}
+
+image-block[ratio='full-screen'] {
+  max-width: 100%;
+  height: 100svh;
+}
+
+image-block[ratio='full-screen'] img {
+  height: 100%;
 }

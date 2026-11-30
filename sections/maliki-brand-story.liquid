@@ -1,4 +1,4 @@
-<section class="mk-section mk-paper mk-brand-story" dir="{{ section.settings.direction }}">
+<section class="mk-section mk-paper mk-brand-story" data-mk-image-ratio="{{ section.settings.image_ratio | default: 'default' }}" dir="{{ section.settings.direction }}">
   <div class="mk-wrap mk-brand-story__grid">
     <div class="mk-brand-story__media">
       {% if section.settings.image != blank %}
@@ -29,6 +29,13 @@
   "tag": "section",
   "max_blocks": 8,
   "settings": [
+    { "type": "select", "id": "image_ratio", "label": "Image ratio", "default": "default", "options": [
+      { "value": "default", "label": "Default" },
+      { "value": "portrait", "label": "Portrait (4:5)" },
+      { "value": "square", "label": "Square (1:1)" },
+      { "value": "landscape", "label": "Landscape (16:9)" },
+      { "value": "full-screen", "label": "Full screen height" }
+    ] },
     { "type": "image_picker", "id": "image", "label": "Story image" },
     { "type": "text", "id": "badge", "label": "Image badge", "default": "Our Story" },
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Heritage for today’s journeys" },

@@ -12,6 +12,7 @@
 {%- if image != blank -%}
   <div
     class="blog-post-featured-image blog-post-featured-image--{{ block.id }} blog-post-featured-image--height-{{ block_settings.height }} spacing-style size-style"
+    data-image-ratio="{{ block_settings.image_ratio }}"
     style="
       --ratio: {% case block_settings.image_ratio %}
         {% when 'landscape' %}16 / 9
@@ -103,6 +104,10 @@
       "id": "image_ratio",
       "label": "t:settings.aspect_ratio",
       "options": [
+        {
+          "value": "full-screen",
+          "label": "t:options.full_screen"
+        },
         {
           "value": "adapt",
           "label": "t:options.auto"

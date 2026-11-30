@@ -19,7 +19,7 @@
 %}
 
 {% capture class %}
-  image-block image-block--{{ block.id }} image-block--height-{{ block_settings.height }} spacing-style size-style
+  image-block image-block--{{ block.id }} image-block--height-{{ block_settings.height }} spacing-style size-style{% if block_settings.image_ratio == 'full-screen' %} image-block--full-screen{% endif %}
 {% endcapture %}
 
 {% capture style %}
@@ -136,6 +136,10 @@
       "id": "image_ratio",
       "label": "t:settings.aspect_ratio",
       "options": [
+        {
+          "value": "full-screen",
+          "label": "t:options.full_screen"
+        },
         {
           "value": "adapt",
           "label": "t:options.auto"

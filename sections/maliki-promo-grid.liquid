@@ -1,4 +1,4 @@
-<section class="mk-section mk-promo-grid" dir="{{ section.settings.direction }}">
+<section class="mk-section mk-promo-grid" data-mk-image-ratio="{{ section.settings.image_ratio | default: 'default' }}" dir="{{ section.settings.direction }}">
   {% for block in section.blocks %}
     <article class="mk-promo" {{ block.shopify_attributes }}>
       {% if block.settings.image != blank %}
@@ -24,6 +24,13 @@
   "tag": "section",
   "max_blocks": 2,
   "settings": [
+    { "type": "select", "id": "image_ratio", "label": "Image ratio", "default": "default", "options": [
+      { "value": "default", "label": "Default" },
+      { "value": "portrait", "label": "Portrait (4:5)" },
+      { "value": "square", "label": "Square (1:1)" },
+      { "value": "landscape", "label": "Landscape (16:9)" },
+      { "value": "full-screen", "label": "Full screen height" }
+    ] },
     { "type": "select", "id": "direction", "label": "Text direction", "default": "ltr", "options": [
       { "value": "ltr", "label": "Left to right" },
       { "value": "rtl", "label": "Right to left" }

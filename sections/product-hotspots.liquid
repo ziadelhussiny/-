@@ -37,7 +37,10 @@
   style="
     {% render 'spacing-style', settings: section.settings %}
     {% render 'gap-style', value: 28 %}
-    {% if section.settings.section_height != 'auto' %}
+    {% if section.settings.section_height == 'full-screen' %}
+      --ratio: auto;
+      --hotspot-image-height: 100svh;
+    {% elsif section.settings.section_height != 'auto' %}
       --ratio: {{ section.settings.section_height }};
     {% elsif section.settings.image != blank %}
       --ratio: {{ section.settings.image.aspect_ratio }};
@@ -90,6 +93,7 @@
   .section-product-hotspots__content {
     position: relative;
     aspect-ratio: var(--ratio, 21 / 9);
+    height: var(--hotspot-image-height, auto);
     overflow: hidden;
   }
 
@@ -573,6 +577,14 @@
         {
           "value": "4 / 3",
           "label": "t:options.large"
+        },
+        {
+          "value": "4 / 5",
+          "label": "t:options.portrait"
+        },
+        {
+          "value": "full-screen",
+          "label": "t:options.full_screen"
         }
       ],
       "default": "auto"

@@ -2,7 +2,7 @@
   assign view_all_url = section.settings.view_all_collection.url | default: section.settings.view_all_link | default: routes.collections_url
 %}
 
-<section class="mk-section mk-paper mk-categories" dir="{{ section.settings.direction }}">
+<section class="mk-section mk-paper mk-categories" data-mk-image-ratio="{{ section.settings.image_ratio | default: 'default' }}" dir="{{ section.settings.direction }}">
   <div class="mk-wrap">
     <div class="mk-section-heading">
       <div><p class="mk-kicker">{{ section.settings.eyebrow }}</p><h2 class="mk-section-title">{{ section.settings.heading }}</h2></div>
@@ -45,6 +45,13 @@
   "tag": "section",
   "max_blocks": 10,
   "settings": [
+    { "type": "select", "id": "image_ratio", "label": "Image ratio", "default": "default", "options": [
+      { "value": "default", "label": "Default" },
+      { "value": "portrait", "label": "Portrait (4:5)" },
+      { "value": "square", "label": "Square (1:1)" },
+      { "value": "landscape", "label": "Landscape (16:9)" },
+      { "value": "full-screen", "label": "Full screen height" }
+    ] },
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Shop by category" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Shop by category" },
     { "type": "text", "id": "view_all_label", "label": "View all label", "default": "View all" },

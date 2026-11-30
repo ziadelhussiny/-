@@ -96,6 +96,15 @@ export class PaginatedListAspectRatioHelper {
   #applyFixedAspectRatio() {
     if (!this.#imageRatioSetting) return;
 
+    if (this.#imageRatioSetting === 'full-screen') {
+      this.#getUnprocessedGalleries().forEach((gallery) => {
+        if (!(gallery instanceof HTMLElement)) return;
+        gallery.setAttribute('data-image-ratio', 'full-screen');
+        this.#markAsProcessed(gallery);
+      });
+      return;
+    }
+
     const aspectRatio = this.#getAspectRatioValue(this.#imageRatioSetting);
     if (!aspectRatio) return;
 
@@ -140,6 +149,7 @@ export class PaginatedListAspectRatioHelper {
   #applyAspectRatioToGallery(gallery, aspectRatio) {
     if (!(gallery instanceof HTMLElement)) return;
 
+    if (this.#imageRatioSetting) gallery.setAttribute('data-image-ratio', this.#imageRatioSetting);
     gallery.style.setProperty('--gallery-aspect-ratio', aspectRatio);
 
     const mediaContainers = gallery.querySelectorAll('.product-media-container');

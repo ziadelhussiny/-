@@ -33,6 +33,8 @@
       --section-min-height: {{ section.settings.section_height_custom }}svh;
     {% elsif section.settings.section_height == 'full-screen' %}
       --section-min-height: 100svh;
+    {% elsif section.settings.section_height == 'portrait' %}
+      --section-min-height: 125vw;
     {% elsif section.settings.section_height != '' %}
       --section-min-height: var(--section-height-{{ section.settings.section_height }});
     {% endif %}

@@ -7,6 +7,42 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const arabicPattern = /[\u0600-\u06ff]/u;
 
+test('image sections and card media offer Portrait and Full screen layouts in the editor', async () => {
+  const files = [
+    ...['hero', 'categories', 'products', 'promo-grid', 'brand-story', 'social-gallery',
+      'newsletter', 'about-story', 'moments', 'showroom'].map((name) => `sections/maliki-${name}.liquid`),
+    'blocks/_product-card-gallery.liquid',
+    'blocks/_collection-card-image.liquid',
+    'blocks/_collection-image.liquid',
+    'blocks/image.liquid',
+    'blocks/_featured-product-gallery.liquid',
+    'blocks/_featured-blog-posts-image.liquid',
+    'blocks/_blog-post-featured-image.liquid',
+  ];
+
+  for (const file of files) {
+    const source = await readFile(path.join(root, file), 'utf8');
+    const schema = JSON.parse(source.split('{% schema %}')[1].split('{% endschema %}')[0]);
+    const options = schema.settings.find((setting) => setting.id === 'image_ratio')?.options ?? [];
+    assert.ok(options.some(({ value }) => value === 'portrait'), `Portrait missing in ${file}`);
+    assert.ok(options.some(({ value }) => value === 'full-screen'), `Full screen missing in ${file}`);
+  }
+});
+
+test('the product media gallery and slideshow expose a full screen choice', async () => {
+  for (const [file, settingId] of [
+    ['blocks/_product-media-gallery.liquid', 'aspect_ratio'],
+    ['blocks/_featured-product-information-carousel.liquid', 'aspect_ratio'],
+    ['blocks/_image.liquid', 'ratio'],
+    ['sections/slideshow.liquid', 'slide_height'],
+  ]) {
+    const source = await readFile(path.join(root, file), 'utf8');
+    const schema = JSON.parse(source.split('{% schema %}')[1].split('{% endschema %}')[0]);
+    const options = schema.settings.find((setting) => setting.id === settingId)?.options ?? [];
+    assert.ok(options.some(({ value }) => value === 'full-screen'), `Full screen missing in ${file}`);
+  }
+});
+
 async function malikiSectionFiles() {
   const entries = await readdir(path.join(root, 'sections'));
   return entries.filter((name) => name.startsWith('maliki-') && name.endsWith('.liquid'));

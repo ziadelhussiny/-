@@ -154,6 +154,10 @@
   assign sizes = sizes | strip
 
   assign product_media_container_class = 'product-media-container'
+  assign gallery_ratio = block_settings.aspect_ratio
+  if gallery_ratio == 'full-screen'
+    assign gallery_ratio = '1'
+  endif
   if block_settings.constrain_to_viewport
     assign product_media_container_class = product_media_container_class | append: ' constrain-height'
   endif
@@ -196,7 +200,7 @@
 {% style %}
   {% unless block_settings.aspect_ratio == 'adapt' %}
     .product-media-container {
-      --media-preview-ratio: {{ block_settings.aspect_ratio }};
+      --media-preview-ratio: {{ gallery_ratio }};
     }
 
     {% if block_settings.constrain_to_viewport %}
@@ -220,7 +224,7 @@
       /* Desktop constraint wrapper sizing */
       @media screen and (min-width: 750px) {
         .product-media-constraint-wrapper {
-          width: min(100%, calc(var(--constrained-height) * {{ block_settings.aspect_ratio }}));
+          width: min(100%, calc(var(--constrained-height) * {{ gallery_ratio }}));
         }
       }
     {% endif %}
@@ -346,6 +350,7 @@
   </div>
 {% else %}
   <media-gallery
+    data-image-ratio="{{ block_settings.aspect_ratio }}"
     class="
       spacing-style
       sticky-content
@@ -361,7 +366,7 @@
         media-gallery--extend
       {% endif %}
     "
-    style="{% render 'spacing-style', settings: block_settings %} --thumbnail-width: {{ block_settings.thumbnail_width }}px; --media-radius: {{ block_settings.media_radius }}px;{% if block_settings.icons_style contains 'large' %} --slideshow-icon-padding: 0px;{% endif %}--image-gap: {{ block_settings.image_gap }}px;{% unless block_settings.aspect_ratio == 'adapt' %} --gallery-aspect-ratio: {{ block_settings.aspect_ratio }};{% endunless %}"
+    style="{% render 'spacing-style', settings: block_settings %} --thumbnail-width: {{ block_settings.thumbnail_width }}px; --media-radius: {{ block_settings.media_radius }}px;{% if block_settings.icons_style contains 'large' %} --slideshow-icon-padding: 0px;{% endif %}--image-gap: {{ block_settings.image_gap }}px;{% unless block_settings.aspect_ratio == 'adapt' %} --gallery-aspect-ratio: {{ gallery_ratio }};{% endunless %}"
     data-presentation="{{ media_presentation }}"
     {{ block_shopify_attributes }}
   >

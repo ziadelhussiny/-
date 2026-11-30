@@ -2,7 +2,7 @@
   assign hero_alt = section.settings.image.alt | default: section.settings.heading
 %}
 
-<section class="mk-section mk-hero mk-hero--{{ template.name | handle }}" dir="{{ section.settings.direction }}" style="--mk-hero-height: {{ section.settings.height }}px; --mk-focus: {{ section.settings.image_position }}; --mk-overlay: {{ section.settings.overlay_strength | divided_by: 100.0 }};">
+<section class="mk-section mk-hero mk-hero--{{ template.name | handle }}" data-mk-image-ratio="{{ section.settings.image_ratio | default: 'default' }}" dir="{{ section.settings.direction }}" style="--mk-hero-height: {{ section.settings.height }}px; --mk-focus: {{ section.settings.image_position }}; --mk-overlay: {{ section.settings.overlay_strength | divided_by: 100.0 }};">
   <picture>
     {% if section.settings.mobile_image != blank %}<source media="(max-width: 639px)" srcset="{{ section.settings.mobile_image | image_url: width: 900 }}">{% endif %}
     {% if section.settings.image != blank %}
@@ -30,6 +30,13 @@
   "tag": "section",
   "max_blocks": 4,
   "settings": [
+    { "type": "select", "id": "image_ratio", "label": "Image ratio", "default": "default", "options": [
+      { "value": "default", "label": "Default" },
+      { "value": "portrait", "label": "Portrait (4:5)" },
+      { "value": "square", "label": "Square (1:1)" },
+      { "value": "landscape", "label": "Landscape (16:9)" },
+      { "value": "full-screen", "label": "Full screen height" }
+    ] },
     { "type": "image_picker", "id": "image", "label": "Desktop image" },
     { "type": "image_picker", "id": "mobile_image", "label": "Mobile image" },
     { "type": "select", "id": "image_position", "label": "Image focus", "default": "center", "options": [{ "value": "left center", "label": "Left" }, { "value": "center", "label": "Center" }, { "value": "right center", "label": "Right" }] },

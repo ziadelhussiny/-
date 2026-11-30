@@ -29,6 +29,7 @@
 {% if block_settings.collection.featured_image %}
   <div
     class="collection-image spacing-style collection-image-{{ block.id }}"
+    data-image-ratio="{{ block_settings.image_ratio }}"
     style="--ratio: {{ ratio }}; --image-width: {{ image_width }}%; {% render 'spacing-style', settings: block_settings %}"
   >
     {% liquid
@@ -71,6 +72,10 @@
       "type": "select",
       "id": "image_ratio",
       "options": [
+        {
+          "value": "full-screen",
+          "label": "t:options.full_screen"
+        },
         {
           "value": "adapt",
           "label": "t:options.auto"

@@ -131,6 +131,7 @@
 
 {% if image_resource != blank %}
   <div
+    data-image-ratio="{{ block_settings.image_ratio }}"
     class="
       resource-image
       {% if content_type == 'articles' %}
@@ -159,6 +160,7 @@
   </div>
 {% else %}
   <div
+    data-image-ratio="{{ block_settings.image_ratio }}"
     class="
       resource-image resource-image--placeholder
       {% if content_type == 'articles' %}
