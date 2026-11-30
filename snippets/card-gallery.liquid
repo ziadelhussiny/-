@@ -48,8 +48,14 @@
     assign image_sizes = sizes_attribute | strip
   endif
 
+  assign image_ratio = block_settings.image_ratio
+  assign collection_image_ratio = section.settings.collection_image_ratio
+  if collection_image_ratio != blank and collection_image_ratio != 'inherit'
+    assign image_ratio = collection_image_ratio
+  endif
+
   assign ratio = '1'
-  case block_settings.image_ratio
+  case image_ratio
     when 'landscape'
       assign ratio = '16 / 9'
     when 'portrait'
@@ -60,7 +66,7 @@
       assign ratio = product.featured_media.preview_image.aspect_ratio | default: '1'
   endcase
 
-  if block_settings.image_ratio == 'adapt' and block_settings.constrain_to_viewport
+  if image_ratio == 'adapt' and block_settings.constrain_to_viewport
     if block_settings.constrain_to_viewport != ''
       assign constrain_to_viewport = true
       assign media_fit = block_settings.constrain_to_viewport
@@ -84,7 +90,7 @@
   {% if settings.transition_to_main_product %}
     data-view-transition-to-main-product
   {% endif %}
-  data-image-ratio="{{ block_settings.image_ratio }}"
+  data-image-ratio="{{ image_ratio }}"
   {{ block.shopify_attributes }}
 >
   {%- if product.media.size > 0 -%}

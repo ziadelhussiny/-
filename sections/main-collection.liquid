@@ -141,6 +141,20 @@
     },
     {
       "type": "select",
+      "id": "collection_image_ratio",
+      "label": "Image ratio",
+      "options": [
+        { "value": "inherit", "label": "Use card setting" },
+        { "value": "adapt", "label": "t:options.auto" },
+        { "value": "portrait", "label": "Portrait (4:5)" },
+        { "value": "square", "label": "Square (1:1)" },
+        { "value": "landscape", "label": "Landscape (16:9)" },
+        { "value": "full-screen", "label": "t:options.full_screen" }
+      ],
+      "default": "inherit"
+    },
+    {
+      "type": "select",
       "id": "mobile_product_card_size",
       "label": "t:settings.mobile_card_size",
       "options": [

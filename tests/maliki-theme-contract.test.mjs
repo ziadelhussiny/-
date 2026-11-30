@@ -7,6 +7,19 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const arabicPattern = /[\u0600-\u06ff]/u;
 
+test('the collection section exposes Image ratio alongside Card size', async () => {
+  const source = await readFile(path.join(root, 'sections/main-collection.liquid'), 'utf8');
+  const { settings } = JSON.parse(source.split('{% schema %}')[1].split('{% endschema %}')[0]);
+  const sizeIndex = settings.findIndex(({ id }) => id === 'product_card_size');
+  const ratioSetting = settings[sizeIndex + 1];
+  assert.equal(ratioSetting.id, 'collection_image_ratio');
+  assert.equal(ratioSetting.default, 'inherit');
+  assert.equal(ratioSetting.visible_if, undefined);
+  assert.deepEqual(ratioSetting.options.map(({ value }) => value), [
+    'inherit', 'adapt', 'portrait', 'square', 'landscape', 'full-screen',
+  ]);
+});
+
 test('image sections and card media offer Portrait and Full screen layouts in the editor', async () => {
   const files = [
     ...['hero', 'categories', 'products', 'promo-grid', 'brand-story', 'social-gallery',
