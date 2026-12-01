@@ -12,12 +12,35 @@
     "hero": {
       "type": "maliki-hero",
       "blocks": {
-        "stat1": { "type": "stat", "settings": { "value": "4.9★", "label": "أكثر من ٤٨٠ تقييمًا موثّقًا" } },
-        "stat2": { "type": "stat", "settings": { "value": "5,000+", "label": "رحلة جهّزناها" } },
-        "stat3": { "type": "stat", "settings": { "value": "١٤ يومًا", "label": "إرجاع سهل" } }
+        "stat1": {
+          "type": "stat",
+          "settings": {
+            "value": "4.9★",
+            "label": "أكثر من ٤٨٠ تقييمًا موثّقًا"
+          }
+        },
+        "stat2": {
+          "type": "stat",
+          "settings": {
+            "value": "5,000+",
+            "label": "رحلة جهّزناها"
+          }
+        },
+        "stat3": {
+          "type": "stat",
+          "settings": {
+            "value": "١٤ يومًا",
+            "label": "إرجاع سهل"
+          }
+        }
       },
-      "block_order": ["stat1", "stat2", "stat3"],
+      "block_order": [
+        "stat1",
+        "stat2",
+        "stat3"
+      ],
       "settings": {
+        "image_ratio": "default",
         "image_position": "right center",
         "direction": "rtl",
         "eyebrow": "جلسات عربية أصيلة",
@@ -83,59 +106,71 @@
     "categories": {
       "type": "maliki-categories",
       "blocks": {
-        "c1": {
+        "category_B7M3Nr": {
           "type": "category",
           "settings": {
-            "title": "مجالس خارجية",
-            "subtitle": "من ١٬٦٥٠ جنيه",
+            "image": "shopify://shop_images/photo_2026-11-30_15-17-10.jpg",
+            "title": "منامه",
+            "subtitle": "",
+            "collection": "منامه",
             "link": ""
           }
         },
-        "c2": {
+        "category_4VwKWD": {
           "type": "category",
           "settings": {
-            "title": "الخيام",
-            "subtitle": "من ١٬٠٠٠ جنيه",
+            "image": "shopify://shop_images/WhatsAppImage2026-02-03at3.15.17PM.jpg",
+            "title": "عزبه بر",
+            "subtitle": "",
+            "collection": "عزبه-بر",
             "link": ""
           }
         },
-        "c3": {
+        "category_kYPWgG": {
           "type": "category",
           "settings": {
-            "title": "السجاد والحصائر",
-            "subtitle": "من ٤٥٠ جنيه",
+            "image": "shopify://shop_images/BC57C18E-34E9-4AD0-93A1-A941BD7B4426.jpg",
+            "title": "شنطه رحلات",
+            "subtitle": "",
+            "collection": "شنطه-رحلات",
             "link": ""
           }
         },
-        "c4": {
+        "category_KkRgHU": {
           "type": "category",
           "settings": {
-            "title": "حقائب التخزين",
-            "subtitle": "من ٥٠٠ جنيه",
+            "image": "shopify://shop_images/photo_2026-03-03_10-54-37.jpg",
+            "title": "مسند حديد  سعودي",
+            "subtitle": "",
+            "collection": "مسند-سوري",
             "link": ""
           }
         },
-        "c5": {
+        "category_nMTfh8": {
           "type": "category",
           "settings": {
-            "title": "الإكسسوارات",
-            "subtitle": "من ٢٥٠ جنيه",
-            "link": ""
+            "image": "shopify://shop_images/photo_2026-05-16_08-38-34.jpg",
+            "title": "خيم لم",
+            "subtitle": "",
+            "collection": "خيم-لم",
+            "link": "shopify://collections/خيم-لم"
           }
         }
       },
       "block_order": [
-        "c1",
-        "c2",
-        "c3",
-        "c4",
-        "c5"
+        "category_B7M3Nr",
+        "category_4VwKWD",
+        "category_kYPWgG",
+        "category_KkRgHU",
+        "category_nMTfh8"
       ],
       "settings": {
+        "image_ratio": "default",
         "eyebrow": "تسوّق حسب الفئة",
         "heading": "كل ما تحتاجه للرحلة",
         "view_all_label": "اعرض الكل",
-        "view_all_link": "",
+        "view_all_collection": "كل-منتجاتنا",
+        "view_all_link": "shopify://collections",
         "direction": "rtl"
       }
     },
@@ -206,9 +241,11 @@
         "p4"
       ],
       "settings": {
+        "image_ratio": "default",
         "eyebrow": "من اختيارات محبي الرحلات",
         "heading": "الأكثر مبيعًا",
         "view_all_label": "تسوّق الكل",
+        "collection": "",
         "view_all_link": "",
         "show_heart": true,
         "direction": "rtl"
@@ -233,15 +270,56 @@
     "story": {
       "type": "maliki-brand-story",
       "blocks": {
-        "s1": { "type": "stat", "settings": { "value": "5,000+", "label": "رحلة جهّزناها" } },
-        "s2": { "type": "stat", "settings": { "value": "27", "label": "محافظة نوصل إليها" } },
-        "s3": { "type": "stat", "settings": { "value": "98%", "label": "تقييمات إيجابية" } },
-        "p1": { "type": "point", "settings": { "text": "تنجيد بالكليم وتطريز بتشطيب يدوي" } },
-        "p2": { "type": "point", "settings": { "text": "يُطوى في دقائق ويُحمل مثل حقيبة السفر" } },
-        "p3": { "type": "point", "settings": { "text": "قماش معالج لتحمّل الطقس وهياكل خشبية متينة" } }
+        "s1": {
+          "type": "stat",
+          "settings": {
+            "value": "5,000+",
+            "label": "رحلة جهّزناها"
+          }
+        },
+        "s2": {
+          "type": "stat",
+          "settings": {
+            "value": "27",
+            "label": "محافظة نوصل إليها"
+          }
+        },
+        "s3": {
+          "type": "stat",
+          "settings": {
+            "value": "98%",
+            "label": "تقييمات إيجابية"
+          }
+        },
+        "p1": {
+          "type": "point",
+          "settings": {
+            "text": "تنجيد بالكليم وتطريز بتشطيب يدوي"
+          }
+        },
+        "p2": {
+          "type": "point",
+          "settings": {
+            "text": "يُطوى في دقائق ويُحمل مثل حقيبة السفر"
+          }
+        },
+        "p3": {
+          "type": "point",
+          "settings": {
+            "text": "قماش معالج لتحمّل الطقس وهياكل خشبية متينة"
+          }
+        }
       },
-      "block_order": ["s1", "s2", "s3", "p1", "p2", "p3"],
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "p1",
+        "p2",
+        "p3"
+      ],
       "settings": {
+        "image_ratio": "default",
         "badge": "حكايتنا",
         "eyebrow": "تراث يرافق رحلات اليوم",
         "heading": "أصالة في التصميم\nوجاهزية للرحلات",
@@ -259,7 +337,10 @@
           "settings": {
             "rating": 5,
             "quote": "تصاميم جميلة وأقمشة تراثية أصيلة فعلًا.",
-            "author": "خالد، الجيزة"
+            "initials": "س أ",
+            "author": "خالد، الجيزة",
+            "location": "القاهرة",
+            "verified": true
           }
         },
         "t2": {
@@ -267,7 +348,10 @@
           "settings": {
             "rating": 5,
             "quote": "منتجات عملية وجميلة تناسب كل رحلة.",
-            "author": "سارة، الإسكندرية"
+            "initials": "س أ",
+            "author": "سارة، الإسكندرية",
+            "location": "القاهرة",
+            "verified": true
           }
         },
         "t3": {
@@ -275,7 +359,10 @@
           "settings": {
             "rating": 5,
             "quote": "جودة ممتازة والتوصيل كان سريعًا جدًا.",
-            "author": "أحمد، القاهرة"
+            "initials": "س أ",
+            "author": "أحمد، القاهرة",
+            "location": "القاهرة",
+            "verified": true
           }
         }
       },
@@ -345,6 +432,7 @@
         "s6"
       ],
       "settings": {
+        "image_ratio": "default",
         "eyebrow": "@malikarabic",
         "heading": "تابعنا على إنستغرام",
         "follow_label": "تابعنا",
@@ -355,6 +443,7 @@
     "newsletter": {
       "type": "maliki-newsletter",
       "settings": {
+        "image_ratio": "default",
         "heading": "كن جزءًا من رحلتنا",
         "text": "اشترك ليصلك جديد المجموعات والحكايات والعروض الخاصة.",
         "placeholder": "البريد الإلكتروني",
