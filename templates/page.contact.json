@@ -12,6 +12,7 @@
     "hero": {
       "type": "maliki-hero",
       "settings": {
+        "image_ratio": "default",
         "image_position": "center",
         "direction": "rtl",
         "eyebrow": "خلّينا على تواصل",
@@ -19,8 +20,12 @@
         "copy": "<p>يسعدنا سماعك. سواء عندك سؤال أو محتاج مساعدة أو حابب تعرف أكثر عن منتجاتنا، فريقنا جاهز يساعدك.</p>",
         "button_label": "",
         "button_link": "",
+        "secondary_button_label": "اكتشف الخيام التراثية",
+        "secondary_button_link": "",
         "button_style": "red",
         "height": 320,
+        "overlay_strength": 70,
+        "show_stats": true,
         "show_dots": false
       }
     },
@@ -115,7 +120,9 @@
     },
     "showroom": {
       "type": "maliki-showroom",
+      "disabled": true,
       "settings": {
+        "image_ratio": "default",
         "heading": "تفضّل بزيارة معرضنا",
         "text": "تفرّج على مجالسنا ومنتجاتنا التراثية عن قرب. يسعدنا استقبالكم!",
         "address": "مدينة السادس من أكتوبر، محافظة الجيزة",
