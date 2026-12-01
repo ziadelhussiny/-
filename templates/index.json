@@ -106,6 +106,16 @@
     "categories": {
       "type": "maliki-categories",
       "blocks": {
+        "category_hJpjLp": {
+          "type": "category",
+          "settings": {
+            "image": "shopify://shop_images/photo_2026-10-09_00-00-48_60cfeda2-2175-4d89-a909-8248fb460c4f.jpg",
+            "title": "منقد الملكي",
+            "subtitle": "",
+            "collection": "منقد-الملكي",
+            "link": ""
+          }
+        },
         "category_B7M3Nr": {
           "type": "category",
           "settings": {
@@ -158,6 +168,7 @@
         }
       },
       "block_order": [
+        "category_hJpjLp",
         "category_B7M3Nr",
         "category_4VwKWD",
         "category_kYPWgG",
