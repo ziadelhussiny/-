@@ -1,6 +1,6 @@
 {% if link.links != blank %}
   <details class="mk-menu-branch" name="{{ group }}-{{ section.id }}">
-    <summary>{{ link.title | escape }}</summary>
+    <summary><span>{{ link.title | escape }}</span><span class="mk-menu-branch__caret" aria-hidden="true"></span></summary>
     <ul class="mk-menu-branch__links" role="list">
       {% if link.url != blank and link.url != '#' %}
         <li><a href="{{ link.url | escape }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }} — عرض الكل</a></li>

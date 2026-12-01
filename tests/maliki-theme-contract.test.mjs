@@ -306,6 +306,7 @@ test('desktop and mobile navigation expose Shopify submenu links', async () => {
 
   const menuItem = await readFile(path.join(root, 'snippets/maliki-menu-item.liquid'), 'utf8');
   assert.match(menuItem, /<details[\s\S]*?<summary>/);
+  assert.match(menuItem, /<summary><span>{{ link\.title \| escape }}<\/span><span class="mk-menu-branch__caret" aria-hidden="true"><\/span><\/summary>/);
   assert.match(menuItem, /for child_link in link\.links/);
   assert.match(menuItem, /href="{{ child_link\.url \| escape }}"/);
   assert.match(menuItem, /for grandchild_link in child_link\.links/);

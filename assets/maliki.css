@@ -142,7 +142,16 @@ html.mk-menu-is-open { overflow: hidden; }
 .mk-mobile-menu__links { display: grid; }
 .mk-mobile-menu__links :is(a, summary) { padding: 15px 2px; border-bottom: 1px solid var(--mk-border); color: inherit; font: 600 1.15rem/1.2 var(--mk-serif); text-decoration: none; }
 .mk-menu-branch { position: relative; }
-.mk-menu-branch summary { cursor: pointer; }
+.mk-menu-branch > summary { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.mk-menu-branch__caret {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+}
+.mk-menu-branch[open] > summary .mk-menu-branch__caret { transform: translateY(2px) rotate(225deg); }
 .mk-menu-branch ul { margin: 0; padding: 0; list-style: none; }
 .mk-menu-branch li ul, .mk-mobile-menu__links .mk-menu-branch__links { padding-inline-start: 16px; }
 .mk-menu-branch li a { display: block; }
