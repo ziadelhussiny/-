@@ -1,4 +1,11 @@
 {% liquid
+  assign selected_collection = section.settings.collection
+  assign entries = section.blocks
+  assign entry_limit = section.blocks.size
+  if selected_collection != blank
+    assign entries = selected_collection.products
+    assign entry_limit = section.settings.products_to_show | default: 8
+  endif
   assign collection_url = section.settings.collection.url | default: section.settings.view_all_link | default: routes.all_products_collection_url
 %}
 
@@ -8,27 +15,40 @@
       <div><p class="mk-kicker">{{ section.settings.eyebrow }}</p><h2 class="mk-section-title">{{ section.settings.heading }}</h2></div>
       {% if section.settings.view_all_label != blank %}<a href="{{ collection_url }}">{{ section.settings.view_all_label }}</a>{% endif %}
     </div>
+    {% if entries.size > 0 %}
     <maliki-carousel class="mk-carousel mk-products__carousel">
       <button class="mk-scroll-button mk-scroll-button--prev mk-scroll-button--mobile" type="button" data-mk-scroll="-1" aria-label="المنتجات السابقة">‹</button>
       <div class="mk-product-grid" data-mk-track>
-      {% for block in section.blocks %}
+      {% for entry in entries limit: entry_limit %}
         {% liquid
-          assign card_product = block.settings.product
-          assign card_title = block.settings.title
-          assign card_price = block.settings.price
-          assign card_url = block.settings.link | default: collection_url
+          assign card_block = nil
+          if selected_collection != blank
+            assign card_product = entry
+          else
+            assign card_block = entry
+            assign card_product = card_block.settings.product
+          endif
+          assign card_title = card_block.settings.title
+          assign card_price = card_block.settings.price
+          assign card_url = card_block.settings.link | default: collection_url
+          assign compare_price = card_block.settings.compare_price
           if card_product != blank
             assign card_title = card_product.title
             assign card_price = card_product.price | money
             assign card_url = card_product.url
+            if selected_collection != blank and card_product.compare_at_price > card_product.price
+              assign compare_price = card_product.compare_at_price | money
+            endif
           endif
         %}
-        <a class="mk-product-card" href="{{ card_url }}" {{ block.shopify_attributes }}>
+        <a class="mk-product-card" href="{{ card_url }}" {{ card_block.shopify_attributes }}>
           <div class="mk-product-card__media">
             {% if card_product.featured_image != blank %}
               {{ card_product.featured_image | image_url: width: 700 | image_tag: widths: '280, 480, 700', loading: 'lazy', alt: card_title }}
-            {% elsif block.settings.image != blank %}
-              {{ block.settings.image | image_url: width: 700 | image_tag: widths: '280, 480, 700', loading: 'lazy', alt: card_title }}
+            {% elsif card_block.settings.image != blank %}
+              {{ card_block.settings.image | image_url: width: 700 | image_tag: widths: '280, 480, 700', loading: 'lazy', alt: card_title }}
+            {% elsif selected_collection != blank %}
+              {{ 'product-1' | placeholder_svg_tag }}
             {% else %}
               {% case forloop.index %}
                 {% when 1 %}{% assign fallback = 'maliki-catalog-seating.png' %}
@@ -40,16 +60,19 @@
             {% endif %}
             <span class="mk-product-card__quick">إضافة سريعة</span>
           </div>
-          {% if block.settings.badge != blank %}<span class="mk-product-card__badge">{{ block.settings.badge }}</span>{% endif %}
+          {% if card_block.settings.badge != blank %}<span class="mk-product-card__badge">{{ card_block.settings.badge }}</span>{% endif %}
           {% if section.settings.show_heart %}<span class="mk-product-card__heart" aria-hidden="true">♡</span>{% endif %}
-          <p class="mk-product-card__rating"><span aria-hidden="true">★★★★★</span> {{ block.settings.rating }} ({{ block.settings.review_count }})</p>
-          <p class="mk-product-card__name">{{ card_title }}</p>
-          <div class="mk-product-card__bottom"><span>{{ card_price }}{% if block.settings.compare_price != blank %} <s>{{ block.settings.compare_price }}</s>{% endif %}</span>{% if block.settings.saving != blank %}<small>{{ block.settings.saving }}</small>{% endif %}</div>
+          {% if card_block.settings.rating != blank %}<p class="mk-product-card__rating"><span aria-hidden="true">★★★★★</span> {{ card_block.settings.rating }} ({{ card_block.settings.review_count }})</p>{% endif %}
+          <p class="mk-product-card__name">{{ card_title | escape }}</p>
+          <div class="mk-product-card__bottom"><span>{{ card_price }}{% if compare_price != blank %} <s>{{ compare_price }}</s>{% endif %}</span>{% if card_block.settings.saving != blank %}<small>{{ card_block.settings.saving }}</small>{% endif %}</div>
         </a>
       {% endfor %}
       </div>
       <button class="mk-scroll-button mk-scroll-button--next mk-scroll-button--mobile" type="button" data-mk-scroll="1" aria-label="المنتجات التالية">›</button>
     </maliki-carousel>
+    {% elsif request.design_mode and selected_collection != blank %}
+      <p>لا توجد منتجات متاحة للعرض في المجموعة المختارة.</p>
+    {% endif %}
   </div>
 </section>
 
@@ -69,7 +92,8 @@
     { "type": "text", "id": "eyebrow", "label": "عنوان تمهيدي", "default": "من اختيارات محبي الرحلات" },
     { "type": "text", "id": "heading", "label": "العنوان", "default": "الأكثر مبيعًا" },
     { "type": "text", "id": "view_all_label", "label": "نص عرض الكل", "default": "اعرض الكل" },
-    { "type": "collection", "id": "collection", "label": "مجموعة منتجات" },
+    { "type": "collection", "id": "collection", "label": "مجموعة منتجات", "info": "تظهر منتجات المجموعة تلقائيًا. لعرض البطاقات اليدوية، اترك المجموعة فارغة." },
+    { "type": "range", "id": "products_to_show", "label": "عدد المنتجات من المجموعة", "min": 1, "max": 24, "step": 1, "default": 8 },
     { "type": "url", "id": "view_all_link", "label": "رابط عرض الكل" },
     { "type": "checkbox", "id": "show_heart", "label": "إظهار أيقونة المفضلة", "default": true },
     { "type": "select", "id": "direction", "label": "اتجاه النص", "default": "rtl", "options": [

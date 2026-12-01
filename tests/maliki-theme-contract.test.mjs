@@ -286,6 +286,19 @@ test('category-related sections can link directly to Shopify collections', async
   assert.match(products, /"type":\s*"collection",\s*"id":\s*"collection"/);
 });
 
+test('featured products use the selected collection and fall back to manual cards', async () => {
+  const source = await readFile(path.join(root, 'sections/maliki-products.liquid'), 'utf8');
+  const schema = JSON.parse(source.split('{% schema %}')[1].split('{% endschema %}')[0]);
+  const count = schema.settings.find(({ id }) => id === 'products_to_show');
+
+  assert.equal(count.default, 8);
+  assert.match(source, /if selected_collection != blank\s+assign entries = selected_collection\.products\s+assign entry_limit = section\.settings\.products_to_show/);
+  assert.match(source, /assign entries = section\.blocks\s+assign entry_limit = section\.blocks\.size/);
+  assert.match(source, /for entry in entries limit: entry_limit/);
+  assert.match(source, /if selected_collection != blank\s+assign card_product = entry\s+else\s+assign card_block = entry/);
+  assert.match(source, /assign card_url = card_product\.url/);
+});
+
 test('mobile menu keeps aria state in sync and closes with Escape', async () => {
   const script = await readFile(path.join(root, 'assets', 'maliki.js'), 'utf8');
   assert.match(script, /setAttribute\('aria-expanded'/);
