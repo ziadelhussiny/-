@@ -322,9 +322,28 @@ test('featured products use the selected collection and fall back to manual card
   assert.equal(count.default, 8);
   assert.match(source, /if selected_collection != blank\s+assign entries = selected_collection\.products\s+assign entry_limit = section\.settings\.products_to_show/);
   assert.match(source, /assign entries = section\.blocks\s+assign entry_limit = section\.blocks\.size/);
-  assert.match(source, /for entry in entries limit: entry_limit/);
+  assert.match(source, /assign render_limit = entry_limit \| at_least: mobile_card_limit/);
+  assert.match(source, /for entry in entries limit: render_limit/);
+  assert.match(source, /forloop\.index > entry_limit %} mk-mobile-preview-only/);
   assert.match(source, /if selected_collection != blank\s+assign card_product = entry\s+else\s+assign card_block = entry/);
   assert.match(source, /assign card_url = card_product\.url/);
+});
+
+test('mobile previews can request more cards than the desktop section displays', async () => {
+  for (const file of [
+    'sections/collection-list.liquid',
+    'sections/product-list.liquid',
+    'sections/product-recommendations.liquid',
+    'blocks/product-recommendations.liquid',
+  ]) {
+    const source = await readFile(path.join(root, file), 'utf8');
+    assert.match(source, /assign render_limit = .* \| at_least: mobile_card_limit/, file);
+    assert.match(source, /limit: render_limit/, file);
+  }
+
+  const resourceList = await readFile(path.join(root, 'snippets/resource-list.liquid'), 'utf8');
+  assert.match(resourceList, /assign list_items_array = list_items_array \| slice: 0, slide_count/);
+  assert.match(resourceList, /extra_items: mobile_extra_items/);
 });
 
 test('desktop and mobile navigation expose Shopify submenu links', async () => {

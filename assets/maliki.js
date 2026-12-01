@@ -18,6 +18,8 @@ class MalikiCarousel extends HTMLElement {
 if (!customElements.get('maliki-carousel')) customElements.define('maliki-carousel', MalikiCarousel);
 
 class MalikiMobilePreview extends HTMLElement {
+  static observedAttributes = ['data-card-limit'];
+
   #mobile = matchMedia('(max-width: 749px)');
   #originalPositions = new Map();
   #childrenObserver = new MutationObserver(() => this.#update());
@@ -34,6 +36,12 @@ class MalikiMobilePreview extends HTMLElement {
     this.#restoreCards();
   }
 
+  attributeChangedCallback(name, previous, current) {
+    if (previous === current || !this.isConnected) return;
+    this.#restoreCards();
+    this.#update();
+  }
+
   #update = () => {
     const source = this.querySelector(':scope > [data-mk-preview-source]');
     const preview = this.querySelector(':scope > [data-mk-preview-content]');
@@ -48,11 +56,14 @@ class MalikiMobilePreview extends HTMLElement {
     }
 
     const limit = Number(this.dataset.cardLimit);
-    const cards = [...source.querySelectorAll('.resource-list__item')].slice(0, limit);
-    if (!cards.length || this.#originalPositions.size) return;
+    const extras = this.querySelector(':scope > [data-mk-preview-extras]');
+    const cards = [...source.querySelectorAll('.resource-list__item')];
+    if (extras) cards.push(...extras.content.querySelectorAll('.resource-list__item'));
+    const visibleCards = cards.slice(0, limit);
+    if (!visibleCards.length || this.#originalPositions.size) return;
 
     // Keep the same cards and their Shopify editor metadata at both widths.
-    for (const card of cards) {
+    for (const card of visibleCards) {
       const position = document.createComment('mobile preview card');
       card.before(position);
       this.#originalPositions.set(card, position);

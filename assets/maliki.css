@@ -667,6 +667,10 @@ maliki-mobile-preview { display: contents; }
 maliki-mobile-preview > [hidden] { display: none !important; }
 .mk-mobile-view-all.mk-button { display: none; }
 
+@media (min-width: 750px) {
+  [data-mk-mobile-preview] .mk-mobile-preview-only { display: none; }
+}
+
 @media (max-width: 749px) {
   [data-mk-mobile-preview] :is(.mk-category-track, .mk-product-grid),
   .mk-mobile-resource-grid {

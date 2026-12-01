@@ -2,3 +2,6 @@
   <div class="mk-mobile-resource-grid" data-mk-preview-grid></div>
   {% render 'maliki-mobile-view-all', url: url, label: label %}
 </div>
+{% if extra_items != blank %}
+  <template data-mk-preview-extras>{{ extra_items | join: '' }}</template>
+{% endif %}

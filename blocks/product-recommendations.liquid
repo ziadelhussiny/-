@@ -14,6 +14,8 @@
 
 {% liquid
   assign block_settings = block.settings
+  assign mobile_card_limit = block_settings.mobile_card_limit | default: 4
+  assign render_limit = block_settings.max_products | at_least: mobile_card_limit
   case block_settings.layout_type
     when 'grid'
       assign classes = 'resource-list--grid'
@@ -41,7 +43,7 @@
 <product-recommendations
   id="product-recommendations-{{ block.id }}"
   class="product-recommendations"
-  data-url="{{ routes.product_recommendations_url }}?limit={{ block_settings.max_products }}"
+  data-url="{{ routes.product_recommendations_url }}?limit={{ render_limit }}"
   data-section-id="{{ section.id }}"
   data-product-id="{{ closest.product.id }}"
   data-intent="{{ block_settings.recommendation_type }}"
@@ -77,9 +79,9 @@
       {% liquid
         assign products = recommendations.products
 
-        if closest.product == blank
+        if closest.product == blank and recommendations.performed != true
           # Onboarding mode: Show placeholder products
-          for i in (1..block_settings.max_products)
+          for i in (1..render_limit)
             assign products = products | append: ', '
             assign products = products | split: ','
           endfor
@@ -96,7 +98,7 @@
         endif
       %}
       {% capture list_items %}
-        {% for product in products limit: block_settings.max_products %}
+        {% for product in products limit: render_limit %}
           <div class="resource-list__item">
             {% content_for 'block',
               type: '_product-card',
@@ -104,11 +106,9 @@
               closest.product: product
             %}
           </div>
-          {% if block_settings.layout_type == 'carousel' or block_settings.carousel_on_mobile %}
-            {% unless forloop.last %}
-              <!--@list/split-->
-            {% endunless %}
-          {% endif %}
+          {% unless forloop.last %}
+            <!--@list/split-->
+          {% endunless %}
         {% endfor %}
       {% endcapture %}
 
@@ -116,6 +116,11 @@
         # Create an array from the list items to be used in the carousel
         assign slide_content = list_items | strip
         assign slides = slide_content | split: '<!--@list/split-->'
+        if slides.size > block_settings.max_products
+          assign mobile_extra_items = slides | slice: block_settings.max_products, mobile_card_limit
+          assign slides = slides | slice: 0, block_settings.max_products
+          assign list_items = slides | join: ''
+        endif
 
         if products != blank and products.size > 0
           assign has_recommendations = 'true'
@@ -124,7 +129,7 @@
         endif
       %}
 
-      <maliki-mobile-preview data-card-limit="{{ block_settings.mobile_card_limit | default: 4 }}">
+      <maliki-mobile-preview data-card-limit="{{ mobile_card_limit }}">
       <div
         data-mk-preview-source
         class="
@@ -143,13 +148,13 @@
             {% render 'resource-list-carousel',
               ref: 'resourceListCarousel',
               slides: slides,
-              slide_count: recommendations.products.size,
+              slide_count: slides.size,
               settings: block_settings
             %}
         {% endcase %}
       </div>
 
-        {% render 'maliki-mobile-resource-grid', url: routes.all_products_collection_url %}
+        {% render 'maliki-mobile-resource-grid', url: routes.all_products_collection_url, extra_items: mobile_extra_items %}
       </maliki-mobile-preview>
     {%- else -%}
       <div class="resource-list resource-list--grid">

@@ -46,6 +46,12 @@
   assign content_type = content_type | default: 'collections'
   assign test_id = test_id | default: ''
 
+  if mobile_card_limit and list_items_array.size > slide_count
+    assign mobile_extra_items = list_items_array | slice: slide_count, mobile_card_limit
+    assign list_items_array = list_items_array | slice: 0, slide_count
+    assign list_items = list_items_array | join: ''
+  endif
+
   unless settings != empty
     echo '<!-- Error: settings parameter required for resource-list snippet -->'
     break
@@ -148,7 +154,7 @@
   {% endcase %}
 </div>
 {% if mobile_card_limit %}
-    {% render 'maliki-mobile-resource-grid', url: mobile_view_all_url, label: mobile_view_all_label %}
+    {% render 'maliki-mobile-resource-grid', url: mobile_view_all_url, label: mobile_view_all_label, extra_items: mobile_extra_items %}
   </maliki-mobile-preview>
 {% endif %}
 
