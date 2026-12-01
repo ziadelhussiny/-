@@ -15,7 +15,20 @@
         </span>
         <span class="mk-announcement__utility">
           {% if section.settings.track_link != blank %}<a href="{{ section.settings.track_link }}">{{ section.settings.track_label }}</a>{% else %}{{ section.settings.track_label }}{% endif %}
-          <span aria-hidden="true">·</span><span>{{ section.settings.locale_label }}</span><span aria-hidden="true">·</span><span>{{ section.settings.currency_label }}</span>
+          <span aria-hidden="true">·</span>
+          {% if section.settings.show_language_switcher and localization.available_languages.size > 1 %}
+            {% form 'localization', id: 'MalikiLanguageForm', class: 'mk-language-switcher' %}
+              <label class="visually-hidden" for="MalikiLanguage-{{ section.id }}">اللغة</label>
+              <select id="MalikiLanguage-{{ section.id }}" name="language_code" aria-label="اللغة" onchange="this.form.submit()">
+                {% for language in localization.available_languages %}
+                  <option value="{{ language.iso_code }}" lang="{{ language.iso_code }}"{% if language.iso_code == localization.language.iso_code %} selected{% endif %}>{{ language.endonym_name }}</option>
+                {% endfor %}
+              </select>
+            {% endform %}
+          {% else %}
+            <span>{{ section.settings.locale_label }}</span>
+          {% endif %}
+          <span aria-hidden="true">·</span><span>{{ section.settings.currency_label }}</span>
         </span>
       </div>
     </div>
@@ -87,6 +100,7 @@
     { "type": "text", "id": "track_label", "label": "نص تتبّع الطلب", "default": "تتبّع الطلب" },
     { "type": "url", "id": "track_link", "label": "رابط تتبّع الطلب" },
     { "type": "text", "id": "locale_label", "label": "نص اللغة", "default": "العربية" },
+    { "type": "checkbox", "id": "show_language_switcher", "label": "إظهار مبدّل اللغة", "default": true },
     { "type": "text", "id": "currency_label", "label": "نص العملة", "default": "جنيه مصري" },
     { "type": "color", "id": "announcement_color", "label": "لون الإعلان", "default": "#3d0907" },
     { "type": "color", "id": "accent_color", "label": "لون التمييز", "default": "#7b1711" },
