@@ -11,6 +11,9 @@
   @param {number} slide_count - Number of slides for carousel layouts
   @param {string} content_type - Type of content: 'products' | 'collections' | 'articles'
   @param {string} [test_id] - Data test ID for the main resource list
+  @param {number} [mobile_card_limit] - Maximum cards in a two-column mobile preview
+  @param {string} [mobile_view_all_url] - Destination for the mobile preview link
+  @param {string} [mobile_view_all_label] - Label for the mobile preview link
 
   @example
   {% render 'resource-list',
@@ -97,13 +100,17 @@
 
 {% render 'resource-list-styles' %}
 
+{% if mobile_card_limit %}
+  <maliki-mobile-preview data-card-limit="{{ mobile_card_limit }}">
+{% endif %}
 <div
+  {% if mobile_card_limit %}data-mk-preview-source{% endif %}
   class="
     resource-list
     {% if settings.layout_type == 'carousel' %}
       force-full-width
     {% endif %}
-    {% if settings.carousel_on_mobile and settings.layout_type != 'carousel' %}
+    {% if mobile_card_limit == blank and settings.carousel_on_mobile and settings.layout_type != 'carousel' %}
       hidden--mobile
     {% endif %}
     {{ resource_list_classes }}
@@ -140,9 +147,13 @@
       {% endcase %}
   {% endcase %}
 </div>
+{% if mobile_card_limit %}
+    {% render 'maliki-mobile-resource-grid', url: mobile_view_all_url, label: mobile_view_all_label %}
+  </maliki-mobile-preview>
+{% endif %}
 
 {% comment %} Mobile carousel for non-carousel layouts {% endcomment %}
-{% if settings.layout_type != 'carousel' and settings.carousel_on_mobile %}
+{% if mobile_card_limit == blank and settings.layout_type != 'carousel' and settings.carousel_on_mobile %}
   {% liquid
     assign mobile_carousel_gap = settings.columns_gap | default: 16
     if settings.layout_type == 'bento'

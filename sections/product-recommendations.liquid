@@ -123,14 +123,13 @@
         endif
       %}
 
+      <maliki-mobile-preview data-card-limit="{{ section.settings.mobile_card_limit | default: 4 }}">
       <div
+        data-mk-preview-source
         class="
           resource-list
           {% if section.settings.layout_type == 'carousel' %}
             force-full-width
-          {% endif %}
-          {% if section.settings.carousel_on_mobile and section.settings.layout_type != 'carousel' %}
-            hidden--mobile
           {% endif %}
           {{ classes }}
         "
@@ -152,29 +151,8 @@
         {% endcase %}
       </div>
 
-      {% if section.settings.carousel_on_mobile and section.settings.layout_type != 'carousel' %}
-        {% liquid
-          assign mobile_carousel_gap = section.settings.columns_gap
-        %}
-        <div
-          class="
-            resource-list
-            hidden--desktop
-            force-full-width
-          "
-          style="
-            --resource-list-gap: {{ mobile_carousel_gap }}px;
-            --column-count: {{ section.settings.columns }};
-          "
-        >
-          {% render 'resource-list-carousel',
-            ref: 'resourceListCarouselMobile',
-            slides: slides,
-            slide_count: recommendations.products.size,
-            settings: section.settings
-          %}
-        </div>
-      {% endif %}
+        {% render 'maliki-mobile-resource-grid', url: routes.all_products_collection_url %}
+      </maliki-mobile-preview>
     {%- else -%}
       <div
         class="resource-list resource-list--grid"
@@ -229,6 +207,7 @@
     }
   ],
   "settings": [
+    { "type": "range", "id": "mobile_card_limit", "label": "عدد المنتجات الظاهرة على الموبايل", "info": "يظهر عنصران في كل صف، حسب العناصر المتاحة في القسم.", "min": 2, "max": 10, "step": 1, "default": 4 },
     {
       "type": "product",
       "id": "product",
@@ -279,7 +258,7 @@
       "id": "carousel_on_mobile",
       "label": "t:settings.carousel_on_mobile",
       "default": false,
-      "visible_if": "{{ section.settings.layout_type == 'grid' }}"
+      "visible_if": "{{ section.settings.mobile_card_limit < 2 }}"
     },
     {
       "type": "range",
@@ -314,7 +293,7 @@
         }
       ],
       "default": "2",
-      "visible_if": "{{ section.settings.layout_type == 'grid' and section.settings.carousel_on_mobile == false }}"
+      "visible_if": "{{ section.settings.mobile_card_limit < 2 }}"
     },
     {
       "type": "range",
@@ -341,7 +320,7 @@
     {
       "type": "header",
       "content": "t:content.carousel_navigation",
-      "visible_if": "{{ section.settings.layout_type == 'carousel' or section.settings.carousel_on_mobile == true }}"
+      "visible_if": "{{ section.settings.layout_type == 'carousel' }}"
     },
     {
       "type": "select",
@@ -370,7 +349,7 @@
         }
       ],
       "default": "arrow",
-      "visible_if": "{{ section.settings.layout_type == 'carousel' or section.settings.carousel_on_mobile == true }}"
+      "visible_if": "{{ section.settings.layout_type == 'carousel' }}"
     },
     {
       "type": "select",
@@ -391,7 +370,7 @@
         }
       ],
       "default": "none",
-      "visible_if": "{{ section.settings.icons_style != 'none' and section.settings.layout_type == 'carousel' or section.settings.carousel_on_mobile == true }}"
+      "visible_if": "{{ section.settings.icons_style != 'none' and section.settings.layout_type == 'carousel' }}"
     },
     {
       "type": "header",

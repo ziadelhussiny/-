@@ -10,6 +10,11 @@
 {%- enddoc -%}
 
 {%- liquid
+  assign mobile_card_limit = section.settings.mobile_card_limit | default: 0
+  assign has_mobile_preview = false
+  if paginate.current_page == 1 and children contains 'mk-mobile-preview-extra'
+    assign has_mobile_preview = true
+  endif
   if section.settings.background_color != blank
     render 'contrast-override', background_color: section.settings.background_color, section_id: section.id
   endif
@@ -94,6 +99,7 @@
   "
 >
   <div
+    {% if has_mobile_preview %}data-mk-catalog-preview{% endif %}
     style="
       grid-column: var(--full-width);
       --product-grid-gap-mobile: {{ section.settings.columns_gap_vertical | at_most: 12 }}px {{ section.settings.columns_gap_horizontal | at_most: 12 }}px;
@@ -124,7 +130,8 @@
         <h4 class="main-collection-grid__title">{{ title }}</h4>
       {% endif %}
       <ul
-        class="product-grid product-grid--{{ section.id }} product-grid--{{ section.settings.layout_type }} {% if section.settings.mobile_product_card_size == 'large' %} product-grid-mobile--large{% endif %}"
+        id="ProductGrid-{{ section.id }}"
+        class="product-grid product-grid--{{ section.id }} product-grid--{{ section.settings.layout_type }} {% if mobile_card_limit > 0 %}mk-catalog-grid{% elsif section.settings.mobile_product_card_size == 'large' %}product-grid-mobile--large{% endif %}"
         data-testid="product-grid"
         product-grid-view="default"
         ref="grid"
@@ -141,6 +148,7 @@
             (() => {
               const grid = document.querySelector('.product-grid');
               if (!grid) return;
+              if (window.innerWidth < 750 && grid.classList.contains('mk-catalog-grid')) return;
 
               const storedLayoutMobile = sessionStorage.getItem('product-grid-view-mobile') || 'default';
               const storedLayoutDesktop = sessionStorage.getItem('product-grid-view-desktop') || 'default';
@@ -165,6 +173,11 @@
 
         {{ children }}
       </ul>
+      {% if has_mobile_preview %}
+        <button type="button" class="mk-button mk-button--gold mk-mobile-view-all" data-mk-catalog-expand aria-expanded="false" aria-controls="ProductGrid-{{ section.id }}">
+          عرض باقي المنتجات
+        </button>
+      {% endif %}
       {% if enable_infinite_scroll != false %}
         <span ref="viewMoreNext"></span>
       {% else %}

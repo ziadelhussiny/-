@@ -60,11 +60,12 @@
       {% endif %}
 
       {% paginate collection.products by products_per_page %}
+        {% assign mobile_card_limit = section.settings.mobile_card_limit | default: 0 %}
         {% capture children %}
           {% for product in collection.products %}
             <li
               id="{{ section.id }}-{{ product.id }}"
-              class="product-grid__item product-grid__item--{{ forloop.index0 }}"
+              class="product-grid__item product-grid__item--{{ forloop.index0 }}{% if mobile_card_limit > 0 and forloop.index > mobile_card_limit %} mk-mobile-preview-extra{% endif %}"
               data-page="{{ paginate.current_page }}"
               data-product-id="{{ product.id }}"
               ref="cards[]"
@@ -98,6 +99,7 @@
     "templates": ["collection"]
   },
   "settings": [
+    { "type": "range", "id": "mobile_card_limit", "label": "عدد المنتجات الظاهرة أولًا على الموبايل", "info": "يظهر منتجان في كل صف. اختر ٠ لعرض النتائج مباشرة.", "min": 0, "max": 20, "step": 1, "default": 0 },
     {
       "type": "select",
       "id": "layout_type",

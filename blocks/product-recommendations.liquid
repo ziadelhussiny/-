@@ -124,12 +124,11 @@
         endif
       %}
 
+      <maliki-mobile-preview data-card-limit="{{ block_settings.mobile_card_limit | default: 4 }}">
       <div
+        data-mk-preview-source
         class="
           resource-list
-          {% if block_settings.carousel_on_mobile and block_settings.layout_type != 'carousel' %}
-            hidden--mobile
-          {% endif %}
           {{ classes }}
         "
         {% if block_settings.layout_type == 'grid' %}
@@ -150,26 +149,8 @@
         {% endcase %}
       </div>
 
-      {% if block_settings.carousel_on_mobile and block_settings.layout_type != 'carousel' %}
-        {% liquid
-          assign mobile_carousel_gap = block_settings.columns_gap
-        %}
-        <div
-          class="
-            resource-list
-            hidden--desktop
-            force-full-width
-          "
-          style="--resource-list-gap: {{ mobile_carousel_gap }}px;"
-        >
-          {% render 'resource-list-carousel',
-            ref: 'resourceListCarouselMobile',
-            slides: slides,
-            slide_count: recommendations.products.size,
-            settings: block_settings
-          %}
-        </div>
-      {% endif %}
+        {% render 'maliki-mobile-resource-grid', url: routes.all_products_collection_url %}
+      </maliki-mobile-preview>
     {%- else -%}
       <div class="resource-list resource-list--grid">
         {% for i in (1..block_settings.max_products) %}
@@ -217,6 +198,7 @@
     }
   ],
   "settings": [
+    { "type": "range", "id": "mobile_card_limit", "label": "عدد المنتجات الظاهرة على الموبايل", "info": "يظهر عنصران في كل صف، حسب العناصر المتاحة في القسم.", "min": 2, "max": 10, "step": 1, "default": 4 },
     {
       "type": "paragraph",
       "content": "t:content.resource_reference_product_recommendations"
@@ -266,7 +248,7 @@
       "id": "carousel_on_mobile",
       "label": "t:settings.carousel_on_mobile",
       "default": true,
-      "visible_if": "{{ block.settings.layout_type == 'grid' }}"
+      "visible_if": "{{ block.settings.mobile_card_limit < 2 }}"
     },
     {
       "type": "range",
@@ -302,7 +284,7 @@
     {
       "type": "header",
       "content": "t:content.carousel_navigation",
-      "visible_if": "{{ block.settings.layout_type == 'carousel' or block.settings.carousel_on_mobile == true }}"
+      "visible_if": "{{ block.settings.layout_type == 'carousel' }}"
     },
     {
       "type": "select",
@@ -331,7 +313,7 @@
         }
       ],
       "default": "arrow",
-      "visible_if": "{{ block.settings.layout_type == 'carousel' or block.settings.carousel_on_mobile == true }}"
+      "visible_if": "{{ block.settings.layout_type == 'carousel' }}"
     },
     {
       "type": "select",
@@ -352,7 +334,7 @@
         }
       ],
       "default": "none",
-      "visible_if": "{{ block.settings.icons_style != 'none' and block.settings.layout_type == 'carousel' or block.settings.carousel_on_mobile == true }}"
+      "visible_if": "{{ block.settings.icons_style != 'none' and block.settings.layout_type == 'carousel' }}"
     },
     {
       "type": "header",

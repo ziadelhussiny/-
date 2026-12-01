@@ -17,6 +17,61 @@ class MalikiCarousel extends HTMLElement {
 
 if (!customElements.get('maliki-carousel')) customElements.define('maliki-carousel', MalikiCarousel);
 
+class MalikiMobilePreview extends HTMLElement {
+  #mobile = matchMedia('(max-width: 749px)');
+  #originalPositions = new Map();
+  #childrenObserver = new MutationObserver(() => this.#update());
+
+  connectedCallback() {
+    this.#mobile.addEventListener('change', this.#update);
+    this.#childrenObserver.observe(this, { childList: true });
+    this.#update();
+  }
+
+  disconnectedCallback() {
+    this.#mobile.removeEventListener('change', this.#update);
+    this.#childrenObserver.disconnect();
+    this.#restoreCards();
+  }
+
+  #update = () => {
+    const source = this.querySelector(':scope > [data-mk-preview-source]');
+    const preview = this.querySelector(':scope > [data-mk-preview-content]');
+    const grid = preview?.querySelector('[data-mk-preview-grid]');
+    if (!source || !grid) return;
+
+    if (!this.#mobile.matches) {
+      this.#restoreCards();
+      preview.hidden = true;
+      source.hidden = false;
+      return;
+    }
+
+    const limit = Number(this.dataset.cardLimit);
+    const cards = [...source.querySelectorAll('.resource-list__item')].slice(0, limit);
+    if (!cards.length || this.#originalPositions.size) return;
+
+    // Keep the same cards and their Shopify editor metadata at both widths.
+    for (const card of cards) {
+      const position = document.createComment('mobile preview card');
+      card.before(position);
+      this.#originalPositions.set(card, position);
+      grid.append(card);
+    }
+    source.hidden = true;
+    preview.hidden = false;
+  };
+
+  #restoreCards() {
+    for (const [card, position] of this.#originalPositions) position.replaceWith(card);
+    this.#originalPositions.clear();
+  }
+}
+
+if (!customElements.get('maliki-mobile-preview')) {
+  customElements.define('maliki-mobile-preview', MalikiMobilePreview);
+}
+
 const menuDrawer = document.querySelector('[data-mk-menu]');
 const menuOpener = document.querySelector('[data-mk-menu-open]');
 
@@ -49,6 +104,17 @@ function setMenuOpen(open) {
 }
 
 document.addEventListener('click', (event) => {
+  const expand = event.target.closest('[data-mk-catalog-expand]');
+  if (expand) {
+    const preview = expand.closest('[data-mk-catalog-preview]');
+    if (preview) {
+      preview.removeAttribute('data-mk-catalog-preview');
+      const firstExtra = preview.querySelector('.mk-mobile-preview-extra a[href]:not([tabindex="-1"])');
+      firstExtra?.focus();
+    }
+    return;
+  }
+
   document.querySelectorAll('.mk-menu-branch[open]').forEach((branch) => {
     if (!branch.contains(event.target)) branch.open = false;
   });

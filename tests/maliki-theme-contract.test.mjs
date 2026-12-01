@@ -286,14 +286,32 @@ test('category-related sections can link directly to Shopify collections', async
   assert.match(products, /"type":\s*"collection",\s*"id":\s*"collection"/);
 });
 
-test('category sections expose two mobile grid layouts and keep the carousel as the default', async () => {
-  const source = await readFile(path.join(root, 'sections/maliki-categories.liquid'), 'utf8');
-  const { settings } = JSON.parse(source.split('{% schema %}')[1].split('{% endschema %}')[0]);
-  const layout = settings.find(({ id }) => id === 'mobile_layout');
+test('product and category previews expose a configurable mobile card count', async () => {
+  for (const file of [
+    'sections/maliki-categories.liquid', 'sections/maliki-products.liquid',
+    'sections/collection-list.liquid', 'sections/product-list.liquid',
+    'sections/product-recommendations.liquid', 'blocks/product-recommendations.liquid',
+  ]) {
+    const source = await readFile(path.join(root, file), 'utf8');
+    const { settings } = JSON.parse(source.split('{% schema %}')[1].split('{% endschema %}')[0]);
+    const count = settings.find(({ id }) => id === 'mobile_card_limit');
+    assert.equal(count?.default, 4, file);
+    assert.equal(count.min, 2, file);
+    assert.equal(count.step, 1, file);
+    assert.match(source, /mobile_card_limit/, file);
+  }
+});
 
-  assert.equal(layout?.default, 'carousel');
-  assert.deepEqual(layout.options.map(({ value }) => value), ['carousel', '2', '3']);
-  assert.match(source, /data-mk-mobile-layout="{{ section\.settings\.mobile_layout \| default: 'carousel' }}"/);
+test('catalog and search can expand the mobile preview in place', async () => {
+  for (const file of ['sections/main-collection.liquid', 'sections/search-results.liquid']) {
+    const source = await readFile(path.join(root, file), 'utf8');
+    const { settings } = JSON.parse(source.split('{% schema %}')[1].split('{% endschema %}')[0]);
+    assert.equal(settings.find(({ id }) => id === 'mobile_card_limit')?.default, 0, file);
+    assert.match(source, /forloop\.index > mobile_card_limit %} mk-mobile-preview-extra/, file);
+  }
+
+  const grid = await readFile(path.join(root, 'snippets/product-grid.liquid'), 'utf8');
+  assert.match(grid, /<button[^>]*data-mk-catalog-expand[^>]*aria-controls="ProductGrid-{{ section\.id }}"/);
 });
 
 test('featured products use the selected collection and fall back to manual cards', async () => {

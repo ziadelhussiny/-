@@ -626,24 +626,6 @@ body.template-index { background: #f7f2e8; }
   .template-index .mk-category-track { grid-auto-columns: 78%; gap: 13px; }
   .template-index .mk-category__media { aspect-ratio: 1.52; }
   .template-index .mk-category__copy small { font-size: .75rem; }
-  .mk-categories[data-mk-mobile-layout='2'] { --mk-mobile-category-columns: 2; }
-  .mk-categories[data-mk-mobile-layout='3'] { --mk-mobile-category-columns: 3; }
-  .mk-categories:is([data-mk-mobile-layout='2'], [data-mk-mobile-layout='3']) .mk-category-track {
-    grid-auto-flow: row;
-    grid-template-columns: repeat(var(--mk-mobile-category-columns), minmax(0, 1fr));
-    gap: 10px;
-    overflow: visible;
-    scroll-snap-type: none;
-  }
-  .mk-categories:is([data-mk-mobile-layout='2'], [data-mk-mobile-layout='3']) .mk-category__copy {
-    padding: 8px;
-    overflow-wrap: anywhere;
-  }
-  .mk-categories:is([data-mk-mobile-layout='2'], [data-mk-mobile-layout='3']) :is(
-    .mk-scroll-button, .mk-category__copy > span
-  ) {
-    display: none;
-  }
   .template-index .mk-product-grid { display: grid; grid-auto-flow: column; grid-auto-columns: 82%; grid-template-columns: none; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; padding-bottom: 8px; }
   .template-index .mk-product-grid::-webkit-scrollbar { display: none; }
   .template-index .mk-product-card { scroll-snap-align: start; }
@@ -679,6 +661,47 @@ body.template-index { background: #f7f2e8; }
 
 @media (prefers-reduced-motion: reduce) {
   .template-index .mk-product-card__quick { transition: none; }
+}
+
+maliki-mobile-preview { display: contents; }
+maliki-mobile-preview > [hidden] { display: none !important; }
+.mk-mobile-view-all.mk-button { display: none; }
+
+@media (max-width: 749px) {
+  [data-mk-mobile-preview] :is(.mk-category-track, .mk-product-grid),
+  .mk-mobile-resource-grid {
+    display: grid;
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+
+  [data-mk-mobile-preview] .mk-category__copy {
+    padding: 10px;
+    overflow-wrap: anywhere;
+  }
+
+  [data-mk-mobile-preview] :is(
+    .mk-mobile-preview-extra, .mk-scroll-button, .mk-section-heading > a, .mk-category__copy > span
+  ),
+  [data-mk-catalog-preview] :is(.mk-mobile-preview-extra, [ref="viewMoreNext"], .pagination) {
+    display: none;
+  }
+
+  .mk-catalog-grid.product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  :is([data-mk-mobile-preview], [data-mk-preview-content], [data-mk-catalog-preview]) .mk-mobile-view-all.mk-button {
+    display: flex;
+    width: fit-content;
+    min-height: 44px;
+    margin: 16px auto 0;
+    padding-inline: 22px;
+    border: 0;
+    border-radius: 999px;
+    cursor: pointer;
+  }
 }
 
 /* Image ratio presets selected in the Shopify theme editor. */

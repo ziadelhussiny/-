@@ -7,9 +7,10 @@
     assign entry_limit = section.settings.products_to_show | default: 8
   endif
   assign collection_url = section.settings.collection.url | default: section.settings.view_all_link | default: routes.all_products_collection_url
+  assign mobile_card_limit = section.settings.mobile_card_limit | default: 4
 %}
 
-<section class="mk-section mk-paper mk-products" data-mk-image-ratio="{{ section.settings.image_ratio | default: 'default' }}" dir="{{ section.settings.direction }}">
+<section class="mk-section mk-paper mk-products" data-mk-image-ratio="{{ section.settings.image_ratio | default: 'default' }}" dir="{{ section.settings.direction }}" {% if entries.size > 0 %}data-mk-mobile-preview{% endif %}>
   <div class="mk-wrap">
     <div class="mk-section-heading">
       <div><p class="mk-kicker">{{ section.settings.eyebrow }}</p><h2 class="mk-section-title">{{ section.settings.heading }}</h2></div>
@@ -41,7 +42,7 @@
             endif
           endif
         %}
-        <a class="mk-product-card" href="{{ card_url }}" {{ card_block.shopify_attributes }}>
+        <a class="mk-product-card{% if forloop.index > mobile_card_limit %} mk-mobile-preview-extra{% endif %}" href="{{ card_url }}" {{ card_block.shopify_attributes }}>
           <div class="mk-product-card__media">
             {% if card_product.featured_image != blank %}
               {{ card_product.featured_image | image_url: width: 700 | image_tag: widths: '280, 480, 700', loading: 'lazy', alt: card_title }}
@@ -70,6 +71,7 @@
       </div>
       <button class="mk-scroll-button mk-scroll-button--next mk-scroll-button--mobile" type="button" data-mk-scroll="1" aria-label="المنتجات التالية">›</button>
     </maliki-carousel>
+    {% render 'maliki-mobile-view-all', url: collection_url %}
     {% elsif request.design_mode and selected_collection != blank %}
       <p>لا توجد منتجات متاحة للعرض في المجموعة المختارة.</p>
     {% endif %}
@@ -82,6 +84,7 @@
   "tag": "section",
   "max_blocks": 8,
   "settings": [
+    { "type": "range", "id": "mobile_card_limit", "label": "عدد المنتجات الظاهرة على الموبايل", "info": "يظهر عنصران في كل صف، حسب العناصر المتاحة في القسم.", "min": 2, "max": 10, "step": 1, "default": 4 },
     { "type": "select", "id": "image_ratio", "label": "نسبة أبعاد الصورة", "default": "default", "options": [
       { "value": "default", "label": "الافتراضي" },
       { "value": "portrait", "label": "عمودي (٤:٥)" },

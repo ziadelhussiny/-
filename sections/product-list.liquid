@@ -2,6 +2,8 @@
 
 {% liquid
   assign max_items = section.settings.max_products
+  assign mobile_card_limit = section.settings.mobile_card_limit | default: 4
+  assign view_all_url = section.settings.collection.url | default: routes.all_products_collection_url
   if section.settings.background_color != blank
     render 'contrast-override', background_color: section.settings.background_color, section_id: section.id
   endif
@@ -74,6 +76,8 @@
     list_items_array: list_items_array,
     settings: section.settings,
     slide_count: max_items,
+    mobile_card_limit: mobile_card_limit,
+    mobile_view_all_url: view_all_url,
     content_type: 'products',
     test_id: 'resource-list-grid'
   %}
@@ -105,6 +109,7 @@
     "groups": ["header", "footer"]
   },
   "settings": [
+    { "type": "range", "id": "mobile_card_limit", "label": "عدد المنتجات الظاهرة على الموبايل", "info": "يظهر عنصران في كل صف، حسب العناصر المتاحة في القسم.", "min": 2, "max": 16, "step": 1, "default": 4 },
     {
       "type": "collection",
       "id": "collection",
@@ -135,7 +140,7 @@
       "id": "carousel_on_mobile",
       "label": "t:settings.carousel_on_mobile",
       "default": false,
-      "visible_if": "{{ section.settings.layout_type != 'carousel' }}"
+      "visible_if": "{{ section.settings.mobile_card_limit < 2 }}"
     },
     {
       "type": "range",
@@ -171,7 +176,7 @@
         }
       ],
       "default": "2",
-      "visible_if": "{{ section.settings.layout_type == 'grid' and section.settings.carousel_on_mobile == false }}"
+      "visible_if": "{{ section.settings.mobile_card_limit < 2 }}"
     },
     {
       "type": "select",
@@ -188,7 +193,7 @@
         }
       ],
       "default": "60cqw",
-      "visible_if": "{{ section.settings.layout_type == 'carousel' or section.settings.carousel_on_mobile == true }}"
+      "visible_if": "{{ section.settings.mobile_card_limit < 2 }}"
     },
     {
       "type": "range",
@@ -215,7 +220,7 @@
     {
       "type": "header",
       "content": "t:content.carousel_navigation",
-      "visible_if": "{{ section.settings.layout_type == 'carousel' or section.settings.carousel_on_mobile == true }}"
+      "visible_if": "{{ section.settings.layout_type == 'carousel' }}"
     },
     {
       "type": "select",
@@ -244,7 +249,7 @@
         }
       ],
       "default": "arrow",
-      "visible_if": "{{ section.settings.layout_type == 'carousel' or section.settings.carousel_on_mobile == true }}"
+      "visible_if": "{{ section.settings.layout_type == 'carousel' }}"
     },
     {
       "type": "select",
@@ -265,7 +270,7 @@
         }
       ],
       "default": "none",
-      "visible_if": "{{ section.settings.icons_style != 'none' and section.settings.layout_type == 'carousel' or section.settings.carousel_on_mobile == true }}"
+      "visible_if": "{{ section.settings.icons_style != 'none' and section.settings.layout_type == 'carousel' }}"
     },
     {
       "type": "header",

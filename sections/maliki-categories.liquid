@@ -1,11 +1,12 @@
 {% liquid
   assign view_all_url = section.settings.view_all_collection.url | default: section.settings.view_all_link | default: routes.collections_url
+  assign mobile_card_limit = section.settings.mobile_card_limit | default: 4
 %}
 
 <section
   class="mk-section mk-paper mk-categories"
   data-mk-image-ratio="{{ section.settings.image_ratio | default: 'default' }}"
-  data-mk-mobile-layout="{{ section.settings.mobile_layout | default: 'carousel' }}"
+  {% if section.blocks.size > 0 %}data-mk-mobile-preview{% endif %}
   dir="{{ section.settings.direction }}"
 >
   <div class="mk-wrap">
@@ -20,7 +21,7 @@
           {% liquid
             assign category_url = block.settings.collection.url | default: block.settings.link | default: routes.collections_url
           %}
-          <a class="mk-category" href="{{ category_url }}" {{ block.shopify_attributes }}>
+          <a class="mk-category{% if forloop.index > mobile_card_limit %} mk-mobile-preview-extra{% endif %}" href="{{ category_url }}" {{ block.shopify_attributes }}>
             <div class="mk-category__media">
               {% if block.settings.image != blank %}
                 {{ block.settings.image | image_url: width: 600 | image_tag: widths: '220, 360, 600', loading: 'lazy', alt: block.settings.title }}
@@ -41,6 +42,10 @@
       </div>
       <button class="mk-scroll-button mk-scroll-button--next" type="button" data-mk-scroll="1" aria-label="التالي">›</button>
     </maliki-carousel>
+    {% if section.blocks.size > 0 %}
+      {% assign mobile_view_all_label = section.settings.view_all_label | default: 'عرض الكل' %}
+      {% render 'maliki-mobile-view-all', url: view_all_url, label: mobile_view_all_label %}
+    {% endif %}
   </div>
 </section>
 
@@ -50,11 +55,7 @@
   "tag": "section",
   "max_blocks": 10,
   "settings": [
-    { "type": "select", "id": "mobile_layout", "label": "تقسيمة الفئات على الموبايل", "default": "carousel", "options": [
-      { "value": "carousel", "label": "شريط قابل للسحب" },
-      { "value": "2", "label": "فئتان في الصف" },
-      { "value": "3", "label": "٣ فئات في الصف" }
-    ] },
+    { "type": "range", "id": "mobile_card_limit", "label": "عدد الفئات الظاهرة على الموبايل", "info": "يظهر عنصران في كل صف، حسب العناصر المتاحة في القسم.", "min": 2, "max": 10, "step": 1, "default": 4 },
     { "type": "select", "id": "image_ratio", "label": "نسبة أبعاد الصورة", "default": "default", "options": [
       { "value": "default", "label": "الافتراضي" },
       { "value": "portrait", "label": "عمودي (٤:٥)" },

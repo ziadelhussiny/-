@@ -397,7 +397,10 @@
         </facets-form-component>
       {% endif %}
       {% if block_settings.enable_grid_density %}
-        {% render 'grid-density-controls', viewport: 'mobile' %}
+        {% assign mobile_card_limit = section.settings.mobile_card_limit | default: 0 %}
+        {% if mobile_card_limit == 0 %}
+          {% render 'grid-density-controls', viewport: 'mobile' %}
+        {% endif %}
       {% endif %}
     </div>
   </div>
