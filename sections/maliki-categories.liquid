@@ -2,7 +2,12 @@
   assign view_all_url = section.settings.view_all_collection.url | default: section.settings.view_all_link | default: routes.collections_url
 %}
 
-<section class="mk-section mk-paper mk-categories" data-mk-image-ratio="{{ section.settings.image_ratio | default: 'default' }}" dir="{{ section.settings.direction }}">
+<section
+  class="mk-section mk-paper mk-categories"
+  data-mk-image-ratio="{{ section.settings.image_ratio | default: 'default' }}"
+  data-mk-mobile-layout="{{ section.settings.mobile_layout | default: 'carousel' }}"
+  dir="{{ section.settings.direction }}"
+>
   <div class="mk-wrap">
     <div class="mk-section-heading">
       <div><p class="mk-kicker">{{ section.settings.eyebrow }}</p><h2 class="mk-section-title">{{ section.settings.heading }}</h2></div>
@@ -45,6 +50,11 @@
   "tag": "section",
   "max_blocks": 10,
   "settings": [
+    { "type": "select", "id": "mobile_layout", "label": "تقسيمة الفئات على الموبايل", "default": "carousel", "options": [
+      { "value": "carousel", "label": "شريط قابل للسحب" },
+      { "value": "2", "label": "فئتان في الصف" },
+      { "value": "3", "label": "٣ فئات في الصف" }
+    ] },
     { "type": "select", "id": "image_ratio", "label": "نسبة أبعاد الصورة", "default": "default", "options": [
       { "value": "default", "label": "الافتراضي" },
       { "value": "portrait", "label": "عمودي (٤:٥)" },

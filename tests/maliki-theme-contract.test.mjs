@@ -286,6 +286,16 @@ test('category-related sections can link directly to Shopify collections', async
   assert.match(products, /"type":\s*"collection",\s*"id":\s*"collection"/);
 });
 
+test('category sections expose two mobile grid layouts and keep the carousel as the default', async () => {
+  const source = await readFile(path.join(root, 'sections/maliki-categories.liquid'), 'utf8');
+  const { settings } = JSON.parse(source.split('{% schema %}')[1].split('{% endschema %}')[0]);
+  const layout = settings.find(({ id }) => id === 'mobile_layout');
+
+  assert.equal(layout?.default, 'carousel');
+  assert.deepEqual(layout.options.map(({ value }) => value), ['carousel', '2', '3']);
+  assert.match(source, /data-mk-mobile-layout="{{ section\.settings\.mobile_layout \| default: 'carousel' }}"/);
+});
+
 test('featured products use the selected collection and fall back to manual cards', async () => {
   const source = await readFile(path.join(root, 'sections/maliki-products.liquid'), 'utf8');
   const schema = JSON.parse(source.split('{% schema %}')[1].split('{% endschema %}')[0]);
