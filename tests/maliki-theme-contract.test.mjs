@@ -299,8 +299,20 @@ test('featured products use the selected collection and fall back to manual card
   assert.match(source, /assign card_url = card_product\.url/);
 });
 
+test('desktop and mobile navigation expose Shopify submenu links', async () => {
+  const header = await readFile(path.join(root, 'sections/maliki-header.liquid'), 'utf8');
+  assert.match(header, /render 'maliki-menu-item', link: link, group: 'MalikiDesktopMenu'/);
+  assert.match(header, /render 'maliki-menu-item', link: link, group: 'MalikiMobileMenu'/);
+
+  const menuItem = await readFile(path.join(root, 'snippets/maliki-menu-item.liquid'), 'utf8');
+  assert.match(menuItem, /<details[\s\S]*?<summary>/);
+  assert.match(menuItem, /for child_link in link\.links/);
+  assert.match(menuItem, /href="{{ child_link\.url \| escape }}"/);
+  assert.match(menuItem, /for grandchild_link in child_link\.links/);
+});
+
 test('mobile menu keeps aria state in sync and closes with Escape', async () => {
   const script = await readFile(path.join(root, 'assets', 'maliki.js'), 'utf8');
   assert.match(script, /setAttribute\('aria-expanded'/);
-  assert.match(script, /event\.key === 'Escape'/);
+  assert.match(script, /event\.key (?:===|!==) 'Escape'/);
 });

@@ -1,0 +1,24 @@
+{% if link.links != blank %}
+  <details class="mk-menu-branch" name="{{ group }}-{{ section.id }}">
+    <summary>{{ link.title | escape }}</summary>
+    <ul class="mk-menu-branch__links" role="list">
+      {% if link.url != blank and link.url != '#' %}
+        <li><a href="{{ link.url | escape }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }} — عرض الكل</a></li>
+      {% endif %}
+      {% for child_link in link.links %}
+        <li>
+          <a href="{{ child_link.url | escape }}"{% if child_link.current %} aria-current="page"{% endif %}>{{ child_link.title | escape }}</a>
+          {% if child_link.links != blank %}
+            <ul role="list">
+              {% for grandchild_link in child_link.links %}
+                <li><a href="{{ grandchild_link.url | escape }}"{% if grandchild_link.current %} aria-current="page"{% endif %}>{{ grandchild_link.title | escape }}</a></li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  </details>
+{% else %}
+  <a href="{{ link.url | escape }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+{% endif %}

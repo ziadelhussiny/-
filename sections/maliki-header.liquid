@@ -66,7 +66,7 @@
     <nav class="mk-header__category-nav" aria-label="القائمة الرئيسية">
       <div class="mk-header__category-nav-inner">
         {% for link in section.settings.menu.links %}
-          <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title }}</a>
+          {% render 'maliki-menu-item', link: link, group: 'MalikiDesktopMenu' %}
         {% else %}
           <a href="{{ routes.root_url }}" aria-current="page">الرئيسية</a><a href="{{ routes.all_products_collection_url }}">تسوّق الكل</a><a href="{{ routes.collections_url }}">مجالس خارجية</a><a href="{{ routes.collections_url }}">الخيام</a><a href="{{ routes.collections_url }}">السجاد والحصائر</a><a href="{{ routes.collections_url }}">التخزين</a><a href="{{ routes.collections_url }}">الإكسسوارات</a><a href="{{ routes.all_products_collection_url }}">العروض</a><span class="mk-header__nav-spacer"></span><a href="{{ about_url | escape }}">من نحن</a><a href="/pages/contact-us">اتصل بنا</a>
         {% endfor %}
@@ -79,7 +79,11 @@
       <div class="mk-mobile-menu__top"><strong>{{ section.settings.brand_name }}</strong><button class="mk-menu-button" type="button" aria-label="أغلق القائمة" data-mk-menu-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
       <form class="mk-mobile-menu__search" action="{{ routes.search_url }}" method="get" role="search"><input type="search" name="q" placeholder="{{ section.settings.search_placeholder }}" aria-label="بحث"><button type="submit" aria-label="بحث">→</button></form>
       <nav class="mk-mobile-menu__links" aria-label="قائمة الجوال">
-        {% for link in section.settings.menu.links %}<a href="{{ link.url }}">{{ link.title }}</a>{% else %}<a href="{{ routes.root_url }}">الرئيسية</a><a href="{{ routes.all_products_collection_url }}">تسوّق الكل</a><a href="{{ routes.collections_url }}">مجالس خارجية</a><a href="{{ routes.collections_url }}">الخيام التراثية</a><a href="{{ routes.collections_url }}">السجاد والحصائر</a><a href="{{ routes.collections_url }}">حقائب التخزين</a><a href="{{ about_url | escape }}">من نحن</a><a href="/pages/contact-us">اتصل بنا</a>{% endfor %}
+        {% for link in section.settings.menu.links %}
+          {% render 'maliki-menu-item', link: link, group: 'MalikiMobileMenu' %}
+        {% else %}
+          <a href="{{ routes.root_url }}">الرئيسية</a><a href="{{ routes.all_products_collection_url }}">تسوّق الكل</a><a href="{{ routes.collections_url }}">مجالس خارجية</a><a href="{{ routes.collections_url }}">الخيام التراثية</a><a href="{{ routes.collections_url }}">السجاد والحصائر</a><a href="{{ routes.collections_url }}">حقائب التخزين</a><a href="{{ about_url | escape }}">من نحن</a><a href="/pages/contact-us">اتصل بنا</a>
+        {% endfor %}
       </nav>
     </div>
     <button type="button" aria-label="أغلق القائمة" data-mk-menu-close></button>
