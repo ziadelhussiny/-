@@ -187,77 +187,13 @@
     },
     "products": {
       "type": "maliki-products",
-      "blocks": {
-        "p1": {
-          "type": "product",
-          "settings": {
-            "product": "",
-            "title": "طقم مجلس خارجي متكامل",
-            "price": "٢٬٨٠٠ جنيه",
-            "compare_price": "٣٬٥٠٠ جنيه",
-            "saving": "وفّر ٢٠٪",
-            "badge": "-20%",
-            "rating": "4.9",
-            "review_count": "87",
-            "link": ""
-          }
-        },
-        "p2": {
-          "type": "product",
-          "settings": {
-            "product": "",
-            "title": "طقم مجلس سهل النقل",
-            "price": "١٬٩٥٠ جنيه",
-            "compare_price": "",
-            "saving": "",
-            "badge": "الأكثر مبيعًا",
-            "rating": "4.9",
-            "review_count": "113",
-            "link": ""
-          }
-        },
-        "p3": {
-          "type": "product",
-          "settings": {
-            "product": "",
-            "title": "حصيرة دائرية للرحلات",
-            "price": "٢٬٧٥٠ جنيه",
-            "compare_price": "٣٬٢٠٠ جنيه",
-            "saving": "وفّر ١٤٪",
-            "badge": "-14%",
-            "rating": "4.7",
-            "review_count": "52",
-            "link": ""
-          }
-        },
-        "p4": {
-          "type": "product",
-          "settings": {
-            "product": "",
-            "title": "حقيبة تخزين تراثية كبيرة",
-            "price": "٨٠٠ جنيه",
-            "compare_price": "",
-            "saving": "",
-            "badge": "",
-            "rating": "4.8",
-            "review_count": "64",
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "p1",
-        "p2",
-        "p3",
-        "p4"
-      ],
       "settings": {
         "image_ratio": "default",
         "eyebrow": "من اختيارات محبي الرحلات",
         "heading": "الأكثر مبيعًا",
         "view_all_label": "تسوّق الكل",
-        "collection": "",
-        "view_all_link": "",
+        "collection": "all-products",
+        "view_all_link": "shopify://collections/all-products",
         "show_heart": true,
         "direction": "rtl"
       }
@@ -336,7 +272,7 @@
         "heading": "أصالة في التصميم\nوجاهزية للرحلات",
         "text": "<p>نقدّم جمال المجلس العربي في تصميم عملي يسهل نقله ويناسب كل جلسة.</p>",
         "button_label": "تعرّف على حكايتنا",
-        "button_link": "",
+        "button_link": "shopify://pages/about-us",
         "direction": "rtl"
       }
     },
