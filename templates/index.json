@@ -176,6 +176,7 @@
         "category_nMTfh8"
       ],
       "settings": {
+        "mobile_card_limit": 4,
         "image_ratio": "default",
         "eyebrow": "تسوّق حسب الفئة",
         "heading": "كل ما تحتاجه للرحلة",
@@ -188,11 +189,13 @@
     "products": {
       "type": "maliki-products",
       "settings": {
+        "mobile_card_limit": 4,
         "image_ratio": "default",
         "eyebrow": "من اختيارات محبي الرحلات",
         "heading": "الأكثر مبيعًا",
         "view_all_label": "تسوّق الكل",
         "collection": "all-products",
+        "products_to_show": 8,
         "view_all_link": "shopify://collections/all-products",
         "show_heart": true,
         "direction": "rtl"
@@ -383,7 +386,7 @@
         "eyebrow": "@malikarabic",
         "heading": "تابعنا على إنستغرام",
         "follow_label": "تابعنا",
-        "follow_link": "",
+        "follow_link": "https://www.instagram.com/elmalkyy__store",
         "direction": "rtl"
       }
     },
