@@ -18,28 +18,32 @@
           "type": "social",
           "settings": {
             "label": "فيسبوك",
-            "short_label": "f"
+            "short_label": "f",
+            "url": ""
           }
         },
         "instagram": {
           "type": "social",
           "settings": {
             "label": "إنستغرام",
-            "short_label": "ig"
+            "short_label": "ig",
+            "url": ""
           }
         },
         "tiktok": {
           "type": "social",
           "settings": {
             "label": "تيك توك",
-            "short_label": "♪"
+            "short_label": "♪",
+            "url": ""
           }
         },
         "youtube": {
           "type": "social",
           "settings": {
             "label": "يوتيوب",
-            "short_label": "▶"
+            "short_label": "▶",
+            "url": ""
           }
         }
       },
@@ -50,17 +54,18 @@
         "youtube"
       ],
       "settings": {
-        "direction": "rtl",
         "brand_copy": "منتجات أصيلة\nوجمعات لا تُنسى",
         "menu_heading": "روابط سريعة",
+        "menu": "",
         "contact_heading": "تواصل معنا",
         "address": "القاهرة، مصر",
-        "phone": "+20 10 1234 5678",
+        "phone": "+201034189147",
         "email": "info@maliki-arabic.com",
         "social_heading": "تابعنا",
         "copyright": "الملكي للتراث البدوي. جميع الحقوق محفوظة.",
         "bottom_note": "صنع في مصر بكل فخر 🇪🇬 | تراثنا مستمر",
-        "accent_color": "#b98a42"
+        "accent_color": "#b98a42",
+        "direction": "rtl"
       }
     }
   },
