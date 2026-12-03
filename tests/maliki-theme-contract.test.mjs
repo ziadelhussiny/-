@@ -71,6 +71,18 @@ test('the header group stays pinned to the top while the page scrolls', async ()
   assert.match(css, /#header-group\s*\{[^}]*position:\s*sticky;[^}]*top:\s*0;/s);
 });
 
+test('the mobile product layout does not depend on CSS subgrid support', async () => {
+  const source = await readFile(path.join(root, 'snippets', 'product-information-content.liquid'), 'utf8');
+  const mobileStyles = source.match(/\/\* Mobile styles \*\/[\s\S]*?@media screen and \(min-width: 750px\)/)?.[0] ?? '';
+
+  assert.match(
+    mobileStyles,
+    /\.product-information__grid\s*\{[^}]*grid-template-columns:\s*var\(--full-page-grid-with-margins\);/s,
+  );
+  assert.match(mobileStyles, /\.product-information__media\s*\{[^}]*grid-column:\s*1\s*\/\s*-1;/s);
+  assert.match(mobileStyles, /\.product-details\s*\{[^}]*grid-column:\s*2\s*\/\s*3;/s);
+});
+
 test('the original Maliki logo is the header and footer fallback', async () => {
   for (const section of ['maliki-header.liquid', 'maliki-footer.liquid']) {
     const source = await readFile(path.join(root, 'sections', section), 'utf8');

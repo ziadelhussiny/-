@@ -153,6 +153,13 @@
 
   /* Mobile styles */
   @media screen and (max-width: 749px) {
+    /* Do not rely on subgrid here. Older iOS Safari drops the unsupported
+       declaration, creates implicit columns for product details, and lets the
+       gallery push the whole storefront into a horizontal scroll area. */
+    .product-information__grid {
+      grid-template-columns: var(--full-page-grid-with-margins);
+    }
+
     .product-information__media {
       grid-column: 1 / -1;
     }
