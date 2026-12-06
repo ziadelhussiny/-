@@ -334,8 +334,9 @@ p:empty {
   min-height: var(--section-min-height, 'auto');
 }
 
-/* Place all direct children in the center column by default */
-.section > * {
+/* The display: contents preview wrapper puts its children in the section grid. */
+.section > *,
+.section > :where(maliki-mobile-preview) > * {
   grid-column: 2;
 }
 
@@ -357,23 +358,27 @@ p:empty {
 }
 
 /* For page-width sections, all content goes in the center column */
-.section--page-width > * {
+.section--page-width > *,
+.section--page-width > :where(maliki-mobile-preview) > * {
   grid-column: 2;
 }
 
 /* For full-width sections, content spans all columns */
-.section--full-width > * {
+.section--full-width > *,
+.section--full-width > :where(maliki-mobile-preview) > * {
   grid-column: 1 / -1;
 }
 
 @media screen and (max-width: 749px) {
-  .section--mobile-full-width > * {
+  .section--mobile-full-width > *,
+  .section--mobile-full-width > :where(maliki-mobile-preview) > * {
     grid-column: 1 / -1;
   }
 }
 
 /* For full-width sections with margin, content still spans full width but with space on the sides */
-.section--full-width.section--full-width-margin > * {
+.section--full-width.section--full-width-margin > *,
+.section--full-width.section--full-width-margin > :where(maliki-mobile-preview) > * {
   grid-column: 1 / -1;
 
   @media screen and (min-width: 750px) {
@@ -382,7 +387,8 @@ p:empty {
 }
 
 /* Some section content break out to full width of the page */
-.section > .force-full-width {
+.section > .force-full-width,
+.section > :where(maliki-mobile-preview) > .force-full-width {
   grid-column: 1 / -1;
 }
 

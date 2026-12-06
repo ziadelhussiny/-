@@ -91,6 +91,14 @@ test('the original Maliki logo is the header and footer fallback', async () => {
   }
 });
 
+test('mobile resource previews use the section content track instead of a gutter', async () => {
+  const css = await readFile(path.join(root, 'assets', 'base.css'), 'utf8');
+  const flattenedChildren = String.raw`\s*>\s*:where\(maliki-mobile-preview\)\s*>\s*\*`;
+
+  assert.match(css, new RegExp(String.raw`\.section${flattenedChildren}\s*\{\s*grid-column:\s*2;`));
+  assert.match(css, new RegExp(String.raw`\.section--full-width${flattenedChildren}\s*\{\s*grid-column:\s*1\s*\/\s*-1;`));
+});
+
 test('desktop header keeps the logo, search, actions, and category navigation in the reference order', async () => {
   const header = await readFile(path.join(root, 'sections', 'maliki-header.liquid'), 'utf8');
   const brand = header.match(/<a class="mk-header__brand"[\s\S]*?<\/a>/)?.[0] ?? '';
